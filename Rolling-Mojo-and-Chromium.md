@@ -1,7 +1,7 @@
-Rolling Chromium and Mojo
+Rolling Mojo and Chromium
 =========================
 
-This page describes the process for rolling new versions of Chromium and Mojo into Sky.
+This page describes the process for rolling new versions of Mojo and Chromium into Sky.
 
 Mojo
 ----
@@ -18,4 +18,9 @@ Mojo
     - `sky/tools/test_sky --debug`
     - `sky/tools/gn --android`
     - `ninja -C out/android_Release`
-  - Once you are satisfied that your roll works, create a pull request and land the roll using the normal process for contributing code to Sky.
+ - Once you are satisfied that your roll works, create a pull request and land the roll using the normal process for contributing code to Sky.
+
+Chromium
+--------
+
+The process for rolling Chromium into Sky is similar to the process for rolling Mojo into Sky but is not yet documented completely.
