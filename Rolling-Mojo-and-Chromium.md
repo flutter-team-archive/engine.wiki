@@ -7,7 +7,7 @@ Mojo
 ----
 
  - Update your Sky checkout to tip-of-tree.
- - In your Sky checkout, create a branch to work with: `git checkout upstream/master -b roll_mojo`
+ - In your Sky checkout, create a branch to work with: `git checkout upstream/master -tb roll_mojo`
  - Clean your Sky checkout (e.g., `git clean -f`) such that `git status` reports `working directory clean`
  - Update your Mojo checkout to the revision you wish to roll into Sky.
  - Clean your Mojo checkout (e.g., `git clean -f`) such that `git status` reports `working directory clean`.
