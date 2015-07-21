@@ -1,8 +1,6 @@
 Setup
 -----
 
-- Make sure you have clone of the demo site repo:
-  - `git clone git@github.com:domokit/domokit.github.io.git`
 - Install Google API client library:
   - [https://developers.google.com/api-client-library/python/start/installation](https://developers.google.com/api-client-library/python/start/installation)
 
@@ -16,5 +14,5 @@ Release
   - `git add sky/sdk/example/demo_launcher/apk/release_notes/0.0.20.txt`
   - `git commit -a`
   - `git push upstream HEAD:master`
-- `./sky/tools/big_red_button.py /src/domokit/sky_engine/src /tmp/sky_sdk /src/domokit/domokit.github.io` (with the paths replaced with whatever makes sense on your machine)
+- `./sky/tools/big_red_button.py /src/domokit/sky_engine/src /tmp/sky_sdk` (with the paths replaced with whatever makes sense on your machine)
 - `./sky/tools/publish_apk.py org.domokit.sky.demo out/android_Release/apks/SkyDemo.apk sky/sdk/example/demo_launcher/apk/release_notes/0.0.20.txt`
