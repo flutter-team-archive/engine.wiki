@@ -1,5 +1,14 @@
+Setup
+-----
+
 - Make sure you have clone of the demo site repo:
   - `git clone git@github.com:domokit/domokit.github.io.git`
+- Install Google API client library:
+  - [https://developers.google.com/api-client-library/python/start/installation](https://developers.google.com/api-client-library/python/start/installation)
+
+Release
+-------
+
 - Bump versions using sky/tools/roll_versions.py
 - (optional) Add any additional information to touched CHANGELOG.md files.
 - Add release notes to SkyDemo
