@@ -17,4 +17,4 @@ Release
   - `git commit -a`
   - `git push upstream HEAD:master`
 - `./sky/tools/big_red_button.py /src/domokit/sky_engine/src /tmp/sky_sdk /src/domokit/domokit.github.io` (with the paths replaced with whatever makes sense on your machine)
-- `./sky/tools/publish_apk.py`
+- `./sky/tools/publish_apk.py org.domokit.sky.demo out/android_Release/apks/SkyDemo.apk sky/sdk/example/demo_launcher/apk/release_notes/0.0.20.txt`
