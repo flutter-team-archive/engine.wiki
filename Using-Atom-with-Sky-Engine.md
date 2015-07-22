@@ -1,14 +1,14 @@
  - Install [Atom](https://atom.io/).
 
- - Run:
+ - In a terminal, run:
+   - ```apm install linter dartlang```
+   - Follow the normal [Sky Build process](https://github.com/domokit/sky_engine/blob/master/CONTRIBUTING.md) to make sure you have an android_Debug directory.
+   - ```/path/to/sky_engine/src/sky/tools/setup_dart_analyzer out/android_Debug/```
 
-```$ apm install linter dartlang```
+ - In Atom:
+  - Open "Settings"
+  - Click "Packages" button (on left)
+  - Find the "dartlang" package, click its "Settings" button.
+  - Set the "Dart SDK Location" field to `/path/to/sky_engine/src/third_party/dart-sdk/dart-sdk`
 
- - Run:
-
-```$ /path/to/sky/src/sky/tools/setup_dart_analyzer out/android_Debug/```
-
- - Open Atom's "Settings" page, click on the "Packages" button on the left, and click the "Settings" button for the "dartlang" package.  Set the "Dart SDK Location" field to the following value:
-
-```/path/to/sky/src/third_party/dart-sdk/dart-sdk ```
-
+ - Open a sky file a verify that dart:sky includes are found correctly.
