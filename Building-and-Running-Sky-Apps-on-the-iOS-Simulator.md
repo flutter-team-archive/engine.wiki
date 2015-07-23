@@ -20,7 +20,7 @@ To get started running Sky apps on the iOS Simlator:
 
 - Now you are ready to launch the Sky app in the iOS simulator and attach the debugger:
 
-  - `$ build/config/ios/ios_sim.py -p out/ios_sim_Debug/Sky.app debug`
+  - `build/config/ios/ios_sim.py -p out/ios_sim_Debug/Sky.app debug`
 
 - Note that this uses [lldb](http://lldb.llvm.org/tutorial.html). Press `c` to continue.
 
