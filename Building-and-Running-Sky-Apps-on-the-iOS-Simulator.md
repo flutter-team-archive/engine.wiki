@@ -1,10 +1,10 @@
 To get started running Sky apps on the iOS Simlator:
 
-- From your sky/src directory, run:
+- From your sky_engine/src directory, run:
 
-  - `$ mojo/tools/mojob.py gn --ios --simulator `
+  - `sky/tools/gn --ios --simulator `
 
-  - `$ mojo/tools/mojob.py build --ios --simulator` (Or run ninja directly with an appropriate -j value: `ninja -C out/ios_sim_Debug/ -j 512`)
+  - `ninja -C out/ios_sim_Debug` (Add `-j 512` etc if Google-internal and using GOMA.)
 
 - We need to launch `sky_server` with the correct paths. You may want to do this in a separate tab to keep it running:
 
