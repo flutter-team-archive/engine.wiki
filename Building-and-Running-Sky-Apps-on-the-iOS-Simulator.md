@@ -1,3 +1,5 @@
+The originally Google-internal instructions can be found [here](https://docs.google.com/document/d/1qm8Vvyz8Mngw6EsSg4FELQ7FOegjBJ5Itg9OBJGN5JM/edit).  Those should be replaced by this page.
+
 To get started running Sky apps on the iOS Simlator:
 
 - From your sky_engine/src directory, run:
