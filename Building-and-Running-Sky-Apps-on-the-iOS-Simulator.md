@@ -12,7 +12,7 @@ To get started running Sky apps on the iOS Simlator:
 
 - We need to launch `sky_server` with the correct paths. You may want to do this in a separate tab to keep it running:
 
-  - `$ sky/tools/skygo/mac/sky_server -p=8080 -v=true . out/ios_sim_Debug/gen/dart-pkg/packages/`
+  - `sky/tools/skygo/mac/sky_server -p=8080 -v=true . out/ios_sim_Debug/gen/dart-pkg/packages/`
 
 - iOS doesn't currently support dynamically setting the Sky app to run, so you have to specify the `sky_server` path you want to launch in the `sky/shell/ios/Info.plist` file. Find the key `org.domokit.sky.load_url` and set the value to the sky_server URL of the app you would like to run, for example `http://localhost:8080/sky/sdk/example/stocks/lib/main.dart`.
 
