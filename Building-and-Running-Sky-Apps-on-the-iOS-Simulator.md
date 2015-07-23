@@ -1,5 +1,7 @@
 The originally Google-internal instructions can be found [here](https://docs.google.com/document/d/1qm8Vvyz8Mngw6EsSg4FELQ7FOegjBJ5Itg9OBJGN5JM/edit).  Those should be replaced by this page.
 
+This guide assumes you have a [copy of the sky_engine repository](https://github.com/domokit/sky_engine/blob/master/CONTRIBUTING.md) and have installed the XCode developer tools.
+
 To get started running Sky apps on the iOS Simlator:
 
 - From your sky_engine/src directory, run:
