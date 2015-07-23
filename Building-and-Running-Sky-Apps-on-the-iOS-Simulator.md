@@ -18,10 +18,10 @@ To get started running Sky apps on the iOS Simlator:
 
 - Start the iOS simulator (`cmd+space iOS Simulator` works, or launch it from Xcode by running an iOS app project).
 
-- Now you are ready to launch the Sky app in the iOS simulator and attach the debugger:
+- Unfortunately Sky on iOS currently [only runs inside the debugger](https://github.com/domokit/sky_engine/issues/256). To launch:
 
   - `build/config/ios/ios_sim.py -p out/ios_sim_Debug/Sky.app debug`
 
 - Note that this uses [lldb](http://lldb.llvm.org/tutorial.html). Press `c` to continue.
 
-- Log messages are output to the Console app.  You can open up the current Console logs directly from the iOS Simulator by selecting "Open System Log..." from the "Debug" menu.  Note that the logfile used may change between app launches, so if you don't see the log updating in Console, try closing the Console window and relaunching from the iOS Simulator.
+- Log messages are output to the Console app ([bug](https://github.com/domokit/sky_engine/issues/257)).  You can open up the current Console logs directly from the iOS Simulator by selecting "Open System Log..." from the "Debug" menu.  Note that the logfile used may change between app launches, so if you don't see the log updating in Console, try closing the Console window and relaunching from the iOS Simulator.
