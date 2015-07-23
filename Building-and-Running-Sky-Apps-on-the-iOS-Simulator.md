@@ -1,0 +1,23 @@
+To get started running Sky apps on the iOS Simlator:
+
+- From your sky/src directory, run:
+
+  - `$ mojo/tools/mojob.py gn --ios --simulator `
+
+  - `$ mojo/tools/mojob.py build --ios --simulator` (Or run ninja directly with an appropriate -j value: `ninja -C out/ios_sim_Debug/ -j 512`)
+
+- We need to launch `sky_server` with the correct paths. You may want to do this in a separate tab to keep it running:
+
+  - `$ sky/tools/skygo/mac/sky_server -p=8080 -v=true . out/ios_sim_Debug/gen/dart-pkg/packages/`
+
+- iOS doesn't currently support dynamically setting the Sky app to run, so you have to specify the `sky_server` path you want to launch in the `sky/shell/ios/Info.plist` file. Find the key `org.domokit.sky.load_url` and set the value to the sky_server URL of the app you would like to run, for example `http://localhost:8080/sky/sdk/example/stocks/lib/main.dart`.
+
+- Start the iOS simulator (`cmd+space iOS Simulator` works, or launch it from Xcode by running an iOS app project).
+
+- Now you are ready to launch the Sky app in the iOS simulator and attach the debugger:
+
+  - `$ build/config/ios/ios_sim.py -p out/ios_sim_Debug/Sky.app debug`
+
+- Note that this uses [lldb](http://lldb.llvm.org/tutorial.html). Press `c` to continue.
+
+- Log messages are output to the Console app.  You can open up the current Console logs directly from the iOS Simulator by selecting "Open System Log..." from the "Debug" menu.  Note that the logfile used may change between app launches, so if you don't see the log updating in Console, try closing the Console window and relaunching from the iOS Simulator.
