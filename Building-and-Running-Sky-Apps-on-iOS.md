@@ -1,5 +1,7 @@
 This guide assumes you have a [copy of the sky_engine repository](https://github.com/domokit/sky_engine/blob/master/CONTRIBUTING.md) and have installed [XCode](https://developer.apple.com/xcode/downloads/).
 
+Sky on iOS is still *extremely* early stage.  We have [lots of bugs](https://github.com/domokit/sky_engine/labels/iOS).  But if you're extremely brave...
+
 # iOS Simulator
 
 The simulator is much easier to use since it does not require a Apple Developer Account.
