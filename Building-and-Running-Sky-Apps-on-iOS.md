@@ -2,7 +2,9 @@ The originally Google-internal instructions can be found [here](https://docs.goo
 
 This guide assumes you have a [copy of the sky_engine repository](https://github.com/domokit/sky_engine/blob/master/CONTRIBUTING.md) and have installed the XCode developer tools.
 
-To get started running Sky apps on the iOS Simlator:
+# iOS Simulator
+
+The simulator is much easier to use since it does not require a Apple Developer Account.
 
 - From your sky_engine/src directory, run:
 
@@ -14,12 +16,12 @@ To get started running Sky apps on the iOS Simlator:
 
   - `sky/tools/skygo/mac/sky_server -p=8080 -v=true . out/ios_sim_Debug/gen/dart-pkg/packages/`
 
-- Start the iOS simulator (`cmd+space iOS Simulator` works, or launch it from Xcode by running an iOS app project).
+- Start the iOS simulator (`cmd+space iOS Simulator` works, or launch it from Xcode by running an iOS app project). ([bug](https://github.com/domokit/sky_engine/issues/262))
 
-- Unfortunately Sky on iOS currently [only runs inside the debugger](https://github.com/domokit/sky_engine/issues/256). To launch:
+- To launch:
   - `build/config/ios/ios_sim.py -p out/ios_sim_Debug/Sky.app -s localhost:8080 -t sky/sdk/example/stocks/lib/main.dart debug`
   - The `-s` and `-t` flags are optional. They default to `localhost:8080` and `sky/sdk/example/demo_launcher/lib/main.dart`, respectively.
-
-- Note that this uses [lldb](http://lldb.llvm.org/tutorial.html). Press `c` to continue.
+  - The final argument can be 'launch', 'debug' or 'install'.
+  - 'debug' launches inside [lldb](http://lldb.llvm.org/tutorial.html). Press `c` to continue.
 
 - Log messages are output to the Console app ([bug](https://github.com/domokit/sky_engine/issues/257)).  You can open up the current Console logs directly from the iOS Simulator by selecting "Open System Log..." from the "Debug" menu.  Note that the logfile used may change between app launches, so if you don't see the log updating in Console, try closing the Console window and relaunching from the iOS Simulator.
