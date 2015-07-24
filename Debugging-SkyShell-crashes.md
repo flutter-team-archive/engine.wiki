@@ -1,6 +1,6 @@
 # Android
 
-First check 'adb logcat' to determine if it's Dart, Java or C++ crashing.
+First check `adb logcat` to determine if it's Dart, Java or C++ crashing.
  - Dart: A stack-trace will appear with line numbers.
  - Java: A stack-trace will appear with line numbers.
  - C++: You'll need an android_Debug build to proceed further.
