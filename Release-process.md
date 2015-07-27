@@ -16,3 +16,11 @@ Release
   - `git push upstream HEAD:master`
 - `./sky/tools/big_red_button.py /src/domokit/sky_engine/src` (with the paths replaced with whatever makes sense on your machine)
 - `./sky/tools/publish_apk.py org.domokit.sky.demo out/android_Release/apks/SkyDemo.apk sky/sdk/example/demo_launcher/apk/release_notes/0.0.20.txt`
+
+Material Design Icons
+---------------------
+
+We update the `material_design_icons` package only when we pull in new versions of the icons from the [upstream repository](https://github.com/google/material-design-icons). To release a new version of the package:
+
+ - `cd sky/packages/material_design_icons`
+ - `pub publish`
