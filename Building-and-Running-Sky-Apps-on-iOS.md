@@ -17,7 +17,7 @@ The simulator is much easier to use since it does not require a Apple Developer 
   - `cd sky/packages/workbench && ../../../third_party/dart-sdk/dart-sdk/bin/pub run sky_tools:sky_server 8080`
 
 - To launch a Sky app:
-  - `build/config/ios/ios_sim.py -p out/ios_sim_Debug/Sky.app -s localhost:8080 -t sky/packages/sky/example/stocks/lib/main.dart debug`
+  - `build/config/ios/ios_sim.py -p out/ios_sim_Debug/SkyShell.app -s localhost:8080 -t sky/packages/sky/example/stocks/lib/main.dart debug`
   - The `-s` and `-t` flags are optional. They default to `localhost:8080` and `sky/packages/sky/example/demo_launcher/lib/main.dart`, respectively.
   - The final argument can be 'launch', 'debug' or 'install'.
   - 'debug' launches inside [lldb](http://lldb.llvm.org/tutorial.html). Press `c` to continue.
@@ -49,7 +49,7 @@ The simulator is much easier to use since it does not require a Apple Developer 
  - Make sure the application has not launched before doing this
  - In the "PID or Process Name" field, type in "Sky" and click Attach
  - The first time you attach to the debugger, your backtraces will not be symbolicated. You will need to create a target for LLDB
- - `target create --no-dependents --arch aarch64 <path_to_Sky.app>/Sky`
+ - `target create --no-dependents --arch aarch64 <path_to_SkyShell.app>/Sky`
  - Re-launch and re-attach to the debugger
 
 @chinmaygarde says this process will suck-less soon.
