@@ -49,7 +49,7 @@ The simulator is much easier to use since it does not require a Apple Developer 
  - Make sure the application has not launched before doing this
  - In the "PID or Process Name" field, type in "Sky" and click Attach
  - The first time you attach to the debugger, your backtraces will not be symbolicated. You will need to create a target for LLDB
- - `target create --no-dependents --arch aarch64 <path_to_SkyShell.app>/Sky`
+ - `target create --no-dependents --arch aarch64 path/to/SkyShell.app/SkyShell`
  - Re-launch and re-attach to the debugger
 
 @chinmaygarde says this process will suck-less soon.
