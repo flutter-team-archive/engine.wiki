@@ -12,15 +12,13 @@ The simulator is much easier to use since it does not require a Apple Developer 
 
   - `ninja -C out/ios_sim_Debug` (Add `-j 512` etc if Google-internal and using GOMA.)
 
-- We need to launch `sky_server` with the correct paths. You may want to do this in a separate tab to keep it running:
+- We need to launch the `sky_server` to serve the Dart files and packages. You may want to do this in a separate tab to keep it running:
 
-  - `sky/tools/skygo/mac/sky_server -p=8080 -v=true . out/ios_sim_Debug/gen/dart-pkg/packages/`
+  - `cd sky/packages/workbench && ../../../third_party/dart-sdk/dart-sdk/bin/pub run sky_tools:sky_server 8080`
 
-- Start the iOS simulator (`cmd+space iOS Simulator` works, or launch it from Xcode by running an iOS app project). ([bug](https://github.com/domokit/sky_engine/issues/262))
-
-- To launch:
-  - `build/config/ios/ios_sim.py -p out/ios_sim_Debug/Sky.app -s localhost:8080 -t sky/sdk/example/stocks/lib/main.dart debug`
-  - The `-s` and `-t` flags are optional. They default to `localhost:8080` and `sky/sdk/example/demo_launcher/lib/main.dart`, respectively.
+- To launch a Sky app:
+  - `build/config/ios/ios_sim.py -p out/ios_sim_Debug/Sky.app -s localhost:8080 -t sky/packages/sky/example/stocks/lib/main.dart debug`
+  - The `-s` and `-t` flags are optional. They default to `localhost:8080` and `sky/packages/sky/example/demo_launcher/lib/main.dart`, respectively.
   - The final argument can be 'launch', 'debug' or 'install'.
   - 'debug' launches inside [lldb](http://lldb.llvm.org/tutorial.html). Press `c` to continue.
 
