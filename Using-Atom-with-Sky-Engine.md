@@ -1,10 +1,11 @@
  - Install [Atom](https://atom.io/).
 
- - (Mac) Launch Atom and in the `Atom` menu, select `Install Shell Commands`.
+ - (Mac only) Launch Atom and in the `Atom` menu, select `Install Shell Commands`.
 
  - In a terminal, run:
    - `apm install linter dartlang`
    - Follow the normal [Sky Build process](https://github.com/domokit/sky_engine/blob/master/CONTRIBUTING.md) to make sure you have an android_Debug directory.
+   - (Mac only) `sudo python -m easy_install pyyaml`
    - `./sky/tools/setup_dart_analyzer out/android_Debug`
 
  - In Atom:
