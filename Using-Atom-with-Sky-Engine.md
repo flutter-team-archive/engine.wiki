@@ -13,4 +13,5 @@
   - Find the `dartlang` package, click its `Settings` button.
   - Set the `Dart SDK Location` field to `/path/to/sky_engine/src/third_party/dart-sdk/dart-sdk`
 
- - Open a sky file a verify that `dart:sky` includes are found correctly.
+ - Open the `sky` package `dart:sky` includes are found correctly:
+  - `atom sky/packages/sky`
