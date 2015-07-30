@@ -1,6 +1,3 @@
-Rolling Mojo and Chromium
-=========================
-
 This page describes the process for rolling new versions of Mojo and Chromium into Sky.
 
 Mojo
