@@ -1,19 +1,32 @@
-Setup
------
+Dart pub packages
+-----------------
 
-- Install Google API client library:
-  - [https://developers.google.com/api-client-library/python/start/installation](https://developers.google.com/api-client-library/python/start/installation)
+The `sky_engine` repo publishes three pub packages:
 
-Release
--------
+ * `sky_engine` This package describes the Dart interface to the engine, i.e., the `dart:sky` library.
+ * `sky_services` This package contains `mojom` definitions for a variety of services, many of which are implemented in this repository.
+ * `sky` This package contains the Sky framework.
 
-- `./sky/tools/roll_versions.py`
-- `./sky/tools/big_red_button.py`
+To release these packages, please use the following process:
+
+ * Verify that you have permission to upload the `sky_engine`, `sky_services`, and `sky` Dart pub packages
+ * Increase the version numbers in the follow `pubspec.yaml` files:
+   - `//sky/packages/sky_engine/pubspec.yaml`
+   - `//sky/packages/sky_services/pubspec.yaml`
+   - `//sky/packages/sky/pubspec.yaml`
+ * Update `//sky/packages/sky/pubspec.yaml` to refer to the current versions of `sky_engine` and `sky_services`.
+ * Land your change
+ * `git checkout upstream/master -b pub`
+ * `git clean -x -f -d`
+ * Run `git status` to verify that git reports `working directory clean`
+ * `./sky/tools/big_red_button.py`
 
 Sky Demo
 --------
 
-- (optional) Add release notes to SkyDemo:
+- (First time only) Install Google API client library:
+  - [https://developers.google.com/api-client-library/python/start/installation](https://developers.google.com/api-client-library/python/start/installation)
+- (Optional) Add release notes to SkyDemo:
   - `vi sky/sdk/example/demo_launcher/apk/release_notes/0.0.20.txt`
   - `git add sky/sdk/example/demo_launcher/apk/release_notes/0.0.20.txt`
   - `git commit -a`
