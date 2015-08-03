@@ -25,7 +25,7 @@ To release these packages, please use the following process:
  * `git checkout upstream/master -b pub`
  * `git clean -f -d`
  * Run `git status` to verify that git reports `working directory clean`
- * `./sky/tools/big_red_button.py --stage-two`
+ * `./sky/tools/big_red_button.py /path/to/sky_engine/src --stage-two`
 
 Sky Demo
 --------
