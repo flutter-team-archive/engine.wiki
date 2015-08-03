@@ -18,7 +18,7 @@ To release these packages, please use the following process:
  * `git checkout upstream/master -b pub`
  * `git clean -f -d`
  * Run `git status` to verify that git reports `working directory clean`
- * `./sky/tools/big_red_button.py`
+ * `./sky/tools/big_red_button.py /path/to/sky_engine/src`
  * `git branch -D pub`
  * Update `//sky/packages/sky/pubspec.yaml` to depend to the current versions of `sky_engine` and `sky_services`.
  * Land your change
