@@ -32,12 +32,17 @@ Sky Demo
 
 - (First time only) Install Google API client library:
   - [https://developers.google.com/api-client-library/python/start/installation](https://developers.google.com/api-client-library/python/start/installation)
-- (Optional) Add release notes to SkyDemo:
+- Add release notes to SkyDemo:
   - `vi sky/sdk/example/demo_launcher/apk/release_notes/0.0.20.txt`
   - `git add sky/sdk/example/demo_launcher/apk/release_notes/0.0.20.txt`
   - `git commit -a`
   - `git push upstream HEAD:master`
+- Make sure you're fully up to date `git pull --rebase; gclient sync`
 - `ninja -C out/android_Release`
+- Test the built executable on your phone: `adb install out/android_Release/apks/SkyDemo.apk`
+- Tag the release
+  - `git tag -a demo_apk_20 -m "Tag for SkyDemo.apk v0.0.20"`
+  - `git push upstream demo_apk_20`
 - `./sky/tools/publish_apk.py org.domokit.sky.demo out/android_Release/apks/SkyDemo.apk sky/sdk/example/demo_launcher/apk/release_notes/0.0.20.txt`
 
 Material Design Icons
