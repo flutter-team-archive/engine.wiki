@@ -1,22 +1,25 @@
 This guide assumes you have a [copy of the sky_engine repository](https://github.com/domokit/sky_engine/blob/master/CONTRIBUTING.md) and have installed [XCode](https://developer.apple.com/xcode/downloads/).
 
-Sky on iOS is still *extremely* early stage.  We have [lots of bugs](https://github.com/domokit/sky_engine/labels/iOS).  But if you're extremely brave...
+Sky on iOS/Mac is still *extremely* early stage.  We have [lots of bugs](https://github.com/domokit/sky_engine/labels/iOS).  But if you're extremely brave...
 
-# iOS Simulator
+# Building
 
-The simulator is much easier to use since it does not require a Apple Developer Account.
+The iOS simulator and Mac desktop targets are much easier to get started with since you won't have to deal with code signing immediately.
 
 - From your sky_engine/src directory, run:
+  - For iOS Simulator: `sky/tools/gn --ios --simulator`
+  - For iOS Device: `sky/tools/gn --ios`
+  - For Mac Desktop: `sky/tools/gn` 
+  - Note the folder generated for in the `out` directory. Pass this as an argument to the `ninja`
+  - For example: `ninja -C out/ios_sim_Debug` (Add `-j 512` etc if Google-internal and using GOMA.)
 
-  - `sky/tools/gn --ios --simulator `
+- Certain applications can be run offline without the server setup described below.
+  - `game_app.app` (Asteroids Demo) can be run directly by double clicking the Mac target product or deployed on the iOS simulator or device
 
-  - `ninja -C out/ios_sim_Debug` (Add `-j 512` etc if Google-internal and using GOMA.)
-
-- We need to launch the `sky_server` to serve the Dart files and packages. You may want to do this in a separate tab to keep it running:
-
+- Launch the `sky_server` to serve Dart files and packages. You may want to do this in a separate tab to keep it running:
   - `cd sky/packages/workbench && ../../../third_party/dart-sdk/dart-sdk/bin/pub run sky_tools:sky_server 8080`
 
-- To launch a Sky app:
+- Launch a Sky app in SkyShell:
   - `build/config/ios/ios_sim.py -p out/ios_sim_Debug/SkyShell.app -s localhost:8080 -t sky/packages/sky/example/stocks/lib/main.dart debug`
   - The `-s` and `-t` flags are optional. They default to `localhost:8080` and `sky/packages/sky/example/demo_launcher/lib/main.dart`, respectively.
   - The final argument can be 'launch', 'debug' or 'install'.
@@ -36,20 +39,7 @@ The simulator is much easier to use since it does not require a Apple Developer 
    - `xcrun security find-identity -v -p codesigning`
    - Make sure you see an entry for iPhone Distribution and iPhone Developer
 
-## Device Builds
- - `sky/tools/gn --ios`
- - `ninja -C out/ios_Debug`
-
 # Launching & Debugging on Device
- - Open Xcode, select Window -> Devices
- - Select your connected device from the devices menu
- - Drag the app into the "Installed Apps" list
- - It should appear in your device. Launch and hope you don’t experience rapid unscheduled disassembly
- - To connect to the debugger, open a sample project and select Debug -> Attach to Process -> By Process Identifier (PID) or Name
- - Make sure the application has not launched before doing this
- - In the "PID or Process Name" field, type in "Sky" and click Attach
- - The first time you attach to the debugger, your backtraces will not be symbolicated. You will need to create a target for LLDB
- - `target create --no-dependents --arch aarch64 path/to/SkyShell.app/SkyShell`
- - Re-launch and re-attach to the debugger
+ - Install the [ios-deploy](https://github.com/phonegap/ios-deploy#installation) NPM module
+ - `ios-deploy --bundle <path/to/game_app.app>` will launch the application on the device and connect it to the debugger
 
-@chinmaygarde says this process will suck-less soon.
