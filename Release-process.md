@@ -13,16 +13,12 @@ To release these packages, please use the following process:
  * Increase the version numbers in the follow `pubspec.yaml` files:
    - `//sky/packages/sky_engine/pubspec.yaml`
    - `//sky/packages/sky_services/pubspec.yaml`
-   - `//sky/packages/sky/pubspec.yaml`
  * Land your change
- * `git checkout upstream/master -b pub`
  * `git clean -f -d`
  * Run `git status` to verify that git reports `working directory clean`
  * `./sky/tools/big_red_button.py /path/to/sky_engine/src`
- * `git branch -D pub`
- * Update `//sky/packages/sky/pubspec.yaml` to depend to the current versions of `sky_engine` and `sky_services`.
+ * Update `//sky/packages/sky/pubspec.yaml` to depend to the current versions of `sky_engine` and `sky_services` and increase the version number.
  * Land your change
- * `git checkout upstream/master -b pub`
  * `git clean -f -d`
  * Run `git status` to verify that git reports `working directory clean`
  * `./sky/tools/big_red_button.py /path/to/sky_engine/src --stage-two`
