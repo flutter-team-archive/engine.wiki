@@ -1,3 +1,5 @@
+These instructions describe how to use Atom to work on the `sky_engine` repo. To just use it to build Sky apps, see the plugin's [homepage](https://github.com/dart-atom/dartlang).
+
  - Install [Atom](https://atom.io/).
 
  - (Mac only) Launch Atom and in the `Atom` menu, select `Install Shell Commands`.
