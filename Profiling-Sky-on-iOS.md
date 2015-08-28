@@ -10,8 +10,9 @@ By default, `GN + Ninja` will generate a fully code-signed iOS binary ready to b
 
 ### Profile in Instruments
 * Instead of running the application normally, click `Product -> Profile`
+* Select the `Instruments` template and click the Record button to start a fresh profile.
 
 ### Notes
-* `Xcode` does **NOT** build the actual `Sky` application. That is still built by `Ninja`. So the application can only be profiled or traced on a device or simulator variant specified via `GN`.
+* `Xcode` does **NOT** build the actual `Sky` application. That is still built by `Ninja`. So the application can only be profiled or traced on a device or simulator variant specified to `GN`.
 * Again, since `Xcode` does not build the `Sky` application, any changes to the native codebase will require an explicit `Ninja` invocation to build the updated codebase.
 * The first time the application is built in `Xcode` (or after a `Ninja` invocation), the `dSYM` file needs to be regenerated so that the OpenGL traces and Instruments profiles can be correctly symbolicated. This takes some time (~10 seconds). This should only happen once.
