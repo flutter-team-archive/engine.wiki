@@ -12,7 +12,7 @@ Mojo
  - The `roll.py` script will create a few commits in your branch that update the Mojo revision. We now need to validate that we didn't break anything:
     - `sky/tools/gn --debug`
     - `ninja -C out/Debug`
-    - `sky/tools/test_sky --debug`
+    - `sky/tools/run_tests --debug`
     - `sky/tools/gn --android`
     - `ninja -C out/android_Debug`
  - Once you are satisfied that your roll works, create a pull request and land the roll using the normal process for contributing code to Sky.
