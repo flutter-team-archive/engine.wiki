@@ -19,8 +19,8 @@ To release these packages, please use the following process:
  * Run `git status` to verify that git reports `working directory clean`
  * `./sky/tools/big_red_button.py .`
  * Land a patch that updates:
-   * Update `//sky/packages/sky/pubspec.yaml` to depend to the current versions of `sky_engine` and `sky_services` and increase the version number.
-   * Update `//skysprites/pubspec.yaml` to depend on the current version of `flutter` and increase the version number.
+   * `//sky/packages/sky/pubspec.yaml` to depend to the current versions of `sky_engine` and `sky_services` and increase the version number.
+   * `//skysprites/pubspec.yaml` to depend on the current version of `flutter` and increase the version number.
  * `git clean -f -d`
  * Run `git status` to verify that git reports `working directory clean`
  * `./sky/tools/big_red_button.py . --stage-two`
