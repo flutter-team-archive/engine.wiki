@@ -11,6 +11,7 @@ The `engine` repo publishes four pub packages:
 To release these packages, please use the following process:
 
  * Verify that you have permission to upload the `sky_engine`, `sky_services`, `flutter`, and `flutter_sprites` Dart pub packages
+   * You should be a member of the mojo-team group
  * Land a patch that increases the version numbers in the following `pubspec.yaml` files:
    - `//sky/packages/sky_engine/pubspec.yaml`
    - `//sky/packages/sky_services/pubspec.yaml`
