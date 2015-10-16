@@ -10,9 +10,9 @@ The `engine` repo publishes four pub packages:
 
 To release these packages, please use the following process:
 
- * Verify that you have permission to upload the `sky_engine`, `sky_services`, `flutter`, and `flutter_sprites` Dart pub packages
-   * You should be a member of the mojo-team group
  * Verify that you have `gsutil` [installed](https://cloud.google.com/storage/docs/gsutil_install).
+ * Verify that you are in the mojo-team group so that you can upload to Google Cloud Storage.
+ * Verify that you have permission to upload the [`sky_engine`](https://pub.dartlang.org/packages/sky_engine), [`sky_services`](https://pub.dartlang.org/packages/sky_services), [`flutter`](https://pub.dartlang.org/packages/flutter), and [`flutter_sprites`](https://pub.dartlang.org/packages/flutter_sprites) Dart pub packages by looking at the list of "uploaders" on those pages. Anyone on that list can add you by running `pub uploader --package packagename add yourusername@gmail.com` where "packagename" is one of those package names and the e-mail address is the e-mail address associated with your Google e-mail account (this is authenticated with OAuth).
  * Land a patch that increases the version numbers in the following `pubspec.yaml` files:
    - `//sky/packages/sky_engine/pubspec.yaml`
    - `//sky/packages/sky_services/pubspec.yaml`
