@@ -12,10 +12,10 @@ To release these packages, please use the following process:
 
  * Verify that you have permission to upload the `sky_engine`, `sky_services`, `flutter`, and `flutter_sprites` Dart pub packages
    * You should be a member of the mojo-team group
+ * Verify that you have `gsutil` [installed](https://cloud.google.com/storage/docs/gsutil_install).
  * Land a patch that increases the version numbers in the following `pubspec.yaml` files:
    - `//sky/packages/sky_engine/pubspec.yaml`
    - `//sky/packages/sky_services/pubspec.yaml`
- * Verify that you have `gsutil` [installed](https://cloud.google.com/storage/docs/gsutil_install).
  * Run `git clean -f -d` from the root of your repository. (Warning: This will delete files. Run `git clean -n -d` to figure out which ones.)
  * Run `git status` to verify that git reports `nothing to commit, working directory clean`.
  * Run `./sky/tools/big_red_button.py .` from the root of your repository. This will completely recompile the entire engine, and so will take a while.
