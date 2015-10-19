@@ -1,1 +1,1 @@
-#redirect <https://github.com/flutter/engine/wiki/Using-Atom-with-Flutter>
+See <https://github.com/flutter/engine/wiki/Using-Atom-with-Flutter>
