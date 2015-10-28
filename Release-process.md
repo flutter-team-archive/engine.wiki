@@ -26,8 +26,8 @@ To release these packages, please use the following process:
 
 Now update the documentation to the new version (you need to be a member of the `domokit/domokit.github.io` repository to do this):
  * If you haven't already, clone the documentation site repository:
- ** `git clone git@github.com:domokit/domokit.github.io.git`
- ** The instructions below assume that this is a peer to the directory containing the `src` directory of your `flutter/engine` repository.
+   * `git clone git@github.com:domokit/domokit.github.io.git`
+   * The instructions below assume that this is a peer to the directory containing the `src` directory of your `flutter/engine` repository.
  * Go to the root of your `domokit.github.io` repository and make sure it's up to date with no local modifications (`git pull --ff-only`).
  * `rm -rf docs/sky/` (delete the previous documentation)
  * Go to the root of your local `flutter/engine` repository.
