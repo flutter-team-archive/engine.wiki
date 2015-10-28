@@ -24,7 +24,7 @@ To release these packages, please use the following process:
  * Run `git status` to verify that git reports `nothing to commit, working directory clean`.
  * Run `./sky/tools/big_red_button.py .` from the root of your repository. This will completely recompile the entire engine, and so will take a while.
 
-Now update the documentation to the new version (you need to be a member of the `domokit/domokit.github.io` repository to do this):
+Now update the documentation to the new version (you need to be a member of the [deployers team for the domokit organization](https://github.com/orgs/domokit/teams/deployers) to do this):
  * If you haven't already, clone the documentation site repository:
    * `git clone git@github.com:domokit/domokit.github.io.git`
    * The instructions below assume that this is a peer to the directory containing the `src` directory of your `flutter/engine` repository.
