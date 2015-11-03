@@ -1,7 +1,7 @@
 Dart pub packages
 -----------------
 
-*WARNING*: These directions are in flux right now.  As written, they won't work.
+**WARNING**: These directions are in flux right now.  As written, they won't work.
 
 The `engine` repo publishes four pub packages:
 
