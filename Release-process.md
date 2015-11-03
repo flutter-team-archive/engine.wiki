@@ -1,6 +1,8 @@
 Dart pub packages
 -----------------
 
+*WARNING*: These directions are in flux right now.  As written, they won't work.
+
 The `engine` repo publishes four pub packages:
 
  * `sky_engine` This package describes the Dart interface to the engine, i.e., the `dart:ui` library.
