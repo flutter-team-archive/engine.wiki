@@ -6,7 +6,7 @@ Mojo
  - Update your Flutter checkout to tip-of-tree.
  - In your Flutter checkout, create a branch to work with: `git checkout upstream/master -tb roll_mojo`
  - Clean your Flutter checkout (e.g., `git clean -fd`) such that `git status` reports `working directory clean`
- - Update your Mojo checkout to the revision you wish to roll into Sky.
+ - Update your Mojo checkout to the revision you wish to roll into Flutter.
  - Clean your Mojo checkout (e.g., `git clean -fd`) such that `git status` reports `working directory clean`.
  - `/path/to/flutter/engine/src/sky/tools/roll/roll.py --dest-dir=/path/to/flutter/engine/src --mojo-dir=/path/to/mojo/src`
  - The `roll.py` script will create a few commits in your branch that update the Mojo revision. We now need to validate that we didn't break anything:
