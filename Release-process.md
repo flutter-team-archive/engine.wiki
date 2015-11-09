@@ -1,33 +1,32 @@
 Dart pub packages
 -----------------
 
-**WARNING**: These directions are in flux right now.  As written, they won't work.
-
-The `engine` repo publishes four pub packages:
+The `engine` repo publishes two pub packages:
 
  * `sky_engine` This package describes the Dart interface to the engine, i.e., the `dart:ui` library.
  * `sky_services` This package contains `mojom` definitions for a variety of services, many of which are implemented in this repository.
- * `flutter` This package contains the Flutter framework.
- * `flutter_sprites` This package contains the game framework.
-
-(It may one day also publish the `flx` package.)
-
 
 To release these packages, please use the following process:
 
  * Verify that you have `gsutil` [installed](https://cloud.google.com/storage/docs/gsutil_install).
  * Verify that you are in the mojo-team group so that you can upload to Google Cloud Storage.
- * Verify that you have permission to upload the [`sky_engine`](https://pub.dartlang.org/packages/sky_engine), [`sky_services`](https://pub.dartlang.org/packages/sky_services), [`flutter`](https://pub.dartlang.org/packages/flutter), and [`flutter_sprites`](https://pub.dartlang.org/packages/flutter_sprites) Dart pub packages by looking at the list of "uploaders" on those pages. Anyone on that list can add you by running `pub uploader --package packagename add yourusername@gmail.com` where "packagename" is one of those package names and the e-mail address is the e-mail address associated with your Google e-mail account (this is authenticated with OAuth).
+ * Verify that you have permission to upload the [`sky_engine`](https://pub.dartlang.org/packages/sky_engine) and [`sky_services`](https://pub.dartlang.org/packages/sky_services) Dart pub packages by looking at the list of "uploaders" on those pages. Anyone on that list can add you by running `pub uploader --package packagename add yourusername@gmail.com` where "packagename" is one of those package names and the e-mail address is the e-mail address associated with your Google e-mail account (this is authenticated with OAuth).
  * Announce on the `#flutter` IRC channel that you are doing a release.
  * Run `git pull --ff-only && gclient sync` to ensure you're at top-of-tree.
- * Run `dart sky/tools/pubspec_maintenance/rev_flutter.dart` to update all the `pubspec.yaml` files.
- * If the [`sky_tools` package](https://pub.dartlang.org/packages/sky_tools) has been [updated](https://github.com/flutter/tools/wiki/Release-process), manually update the `sky/packages/sky/pubspec.yaml` file to reference the new version.
+ * Update the version numbers in the `pubspec.yaml` files for `sky/packages/sky_engine` and `sky/packages/sky_services`.
  * Review and land the changes in your tree (which should only be changes to `pubspec.yaml` files).
+ * Land a change in the [buildbot repository](https://github.com/flutter/buildbot) to update the contents of the [REVISION file](https://github.com/flutter/buildbot/blob/master/REVISION) to match the git hash that you just landed. Landing this change will kick the buildbot to upload a number of binaries to Google cloud storage.
+ * Wait for the buildbot to complete successfully. You can monitor the buildbot's progress on its [Travis status page](https://travis-ci.org/flutter/buildbot).
  * Run `git clean -f -d` from the root of your repository. (Warning: This may delete files. Run `git clean -n -d` to figure out which ones.)
  * Run `git status` to verify that git reports `nothing to commit, working directory clean`.
- * Run `./sky/tools/big_red_button.py .` from the root of your repository. This will completely recompile the entire engine, and so will take a while.
+ * Run `./sky/tools/release_engine.py --revision XXXXXXXX` from the root of your repository, where `XXXXXXXX` is the git revision you wrote into the `REVISION` file on the buildbot. Specifying this revision here ensures that you release a consistent set of build products. This script will build the entire engine in two configurations, and so will take a while.
 
-Now update the documentation to the new version (you need to be a member of the [deployers team for the domokit organization](https://github.com/orgs/domokit/teams/deployers) to do this):
+Documentation
+-------------
+
+**These instructions have not been updated yet to account for the flutter.git repository**
+
+To update the documentation to the new version (you need to be a member of the [deployers team for the domokit organization](https://github.com/orgs/domokit/teams/deployers) to do this):
  * If you haven't already, clone the documentation site repository:
    * `git clone git@github.com:domokit/domokit.github.io.git`
    * The instructions below assume that this is a peer to the directory containing the `src` directory of your `flutter/engine` repository.
