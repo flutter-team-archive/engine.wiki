@@ -30,4 +30,8 @@
 - Set this path to to be the path to your Dart project
 - Build and Run from Xcode as usual
   - You can only run on the device variant the SDK was built for
+
 ![Xcode Setup](https://monosnap.com/file/UpgvuCuVrh9A7c7boUmeXUHAq4el83.png)
+
+# Walkthrough
+[![Screencast](http://img.youtube.com/vi/GZELASqmWGg/0.jpg)](http://www.youtube.com/watch?v=GZELASqmWGg)
