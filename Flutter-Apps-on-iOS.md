@@ -9,7 +9,7 @@
 - `git clean -fdx` (the state of the repository is currently in flux. Just to be safe.)
 - `gclient sync`
 
-# Building the Precompilation SDK
+# Building the SDK
 - (One Time) Generate Ninja files
   - For iOS Devices (arm64): `sky/tools/gn --ios --release`
   - For iOS Devices (armv7): `sky/tools/gn --ios --ios-force-armv7 --release`
@@ -23,10 +23,11 @@
     - If the Goma compiler proxy is setup, use `-j800`
 - The SDK is in `OUT_DIR/SkySDK/FlutterApplication.xcodeproj`
 
-# Precompiling and Running the Dart Project
+# Running your Dart Project
 - In your Dart project, run `pub get`
 - Open `FlutterApplication.xcodeproj` in `OUT_DIR`
 - In Xcode, `Select Project -> FlutterApplication Target -> Build Settings -> FLUTTER_APPLICATION_PATH`
 - Set this path to to be the path to your Dart project
 - Build and Run from Xcode as usual
   - You can only run on the device variant the SDK was built for
+![Xcode Setup](https://monosnap.com/file/UpgvuCuVrh9A7c7boUmeXUHAq4el83.png)
