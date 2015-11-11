@@ -1,6 +1,7 @@
 # Prerequisites
-- Clone the [Flutter Engine](https://github.com/domokit/sky_engine/blob/master/CONTRIBUTING.md) Respository
+- Clone the [Flutter Engine](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) Respository
   - Referred to as `SRC_ROOT`
+- Clone the [Flutter](https://github.com/flutter/flutter) Respository
 - Install the [Xcode Tools](https://developer.apple.com/xcode/downloads/)
 
 # Updating the Repository
@@ -27,7 +28,9 @@
 - In your Dart project, run `pub get`
 - Open `FlutterApplication.xcodeproj` in `OUT_DIR`
 - In Xcode, `Select Project -> FlutterApplication Target -> Build Settings -> FLUTTER_APPLICATION_PATH`
-- Set this path to to be the path to your Dart project
+  - Set this path to to be the path to your Dart project
+- In Xcode, `Select Project -> FlutterApplication Target -> Build Settings -> FLUTTER_ROOT`
+  - Set this path to to be the path to your Flutter (__NOT__ engine) repository
 - Build and Run from Xcode as usual
   - You can only run on the device variant the SDK was built for
 
