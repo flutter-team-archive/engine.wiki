@@ -14,6 +14,7 @@ To release these packages, please use the following process:
  * Announce on the `#flutter` IRC channel that you are doing a release.
  * Run `git pull --ff-only && gclient sync` to ensure you're at top-of-tree.
  * Update the version numbers in the `pubspec.yaml` files for `sky/packages/sky_engine` and `sky/packages/sky_services`.
+ * Optional: Update the mojo_sdk dependency in the `pubspec.yaml` file for `sky/packages/sky_services`.
  * Review and land the changes in your tree (which should only be changes to `pubspec.yaml` files).
  * Land a change in the [buildbot repository](https://github.com/flutter/buildbot) to update the contents of the [REVISION file](https://github.com/flutter/buildbot/blob/master/REVISION) to match the git hash that you just landed. Landing this change will kick the buildbot to upload a number of binaries to Google cloud storage.
  * Wait for the buildbot to complete successfully. You can monitor the buildbot's progress on its [Travis status page](https://travis-ci.org/flutter/buildbot).
