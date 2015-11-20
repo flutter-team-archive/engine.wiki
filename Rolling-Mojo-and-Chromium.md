@@ -10,6 +10,8 @@ Mojo
  - Clean your Mojo checkout (e.g., `git clean -fd`) such that `git status` reports `working directory clean`.
  - `/path/to/flutter/engine/src/sky/tools/roll/roll.py --dest-dir=/path/to/flutter/engine/src --mojo-dir=/path/to/mojo/src`
  - Update the `mojo_sdk_revision` in the DEPS based on the git hashes in the [mojo_sdk.git](https://github.com/domokit/mojo_sdk) repository.
+ - Commit the change to DEPS.
+ - Run `gclient sync` to ensure that the dependencies are up to date.
  - The `roll.py` script will create a few commits in your branch that update the Mojo revision. We now need to validate that we didn't break anything:
     - `sky/tools/gn --debug`
     - `ninja -C out/Debug`
