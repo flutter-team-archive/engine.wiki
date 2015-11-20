@@ -1,4 +1,4 @@
-This page describes the process for rolling new versions of Mojo and Chromium into Sky.
+This page describes the process for rolling new versions of Mojo and Chromium into Flutter.
 
 Mojo
 ----
