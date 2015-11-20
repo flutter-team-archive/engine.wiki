@@ -1,4 +1,4 @@
-#### _If you already have the iOS SDK (FlutterApplication.xcodeproj), skip to step 3._
+#### _If you already have the FlutterApplication.xcodeproj, skip to step 3._
 
 ## 0: Prerequisites
 - Clone the [Flutter Engine](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) Respository
