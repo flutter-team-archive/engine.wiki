@@ -6,7 +6,7 @@ The `engine` repo publishes two pub packages:
  * `sky_engine` This package describes the Dart interface to the engine, i.e., the `dart:ui` library.
  * `sky_services` This package contains `mojom` definitions for a variety of services, many of which are implemented in this repository.
 
-To release these packages, please use the following process:
+To release these packages, please use the following process on a Linux machine that has [previously been configured](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) to build the engine for Android:
 
  * Verify that you have `gsutil` [installed](https://cloud.google.com/storage/docs/gsutil_install).
  * Verify that you are in the mojo-team group so that you can upload to Google Cloud Storage.
@@ -19,9 +19,10 @@ To release these packages, please use the following process:
  * Run `gclient sync` to ensure that the edits to `pubspec.yaml` files are grammatically correct.
  * Review and land the changes in your tree (which should only be changes to `pubspec.yaml` files).
  * Land a change in the [buildbot repository](https://github.com/flutter/buildbot) to update the contents of the [REVISION file](https://github.com/flutter/buildbot/blob/master/REVISION) to match the git hash that you just landed. Landing this change will kick the buildbot to upload a number of binaries to Google cloud storage.
- * Wait for the buildbot to complete successfully. You can monitor the buildbot's progress on its [Travis status page](https://travis-ci.org/flutter/buildbot).
  * Run `git clean -f -d` from the root of your repository. (Warning: This may delete files. Run `git clean -n -d` to figure out which ones.)
  * Run `git status` to verify that git reports `nothing to commit, working directory clean`.
+ * Wait for the buildbot to complete successfully. You can monitor the buildbot's progress on its [Travis status page](https://travis-ci.org/flutter/buildbot). If you want to save some time later, while you wait you can precompile the engine for Android and Linux by running this command:
+    * `sky/tools/gn --android --release && ninja -C out/android_Release :dist && sky/tools/gn --release && ninja -C out/Release :dist`
  * Run `./sky/tools/release_engine.py --revision XXXXXXXX` from the root of your repository, where `XXXXXXXX` is the git revision you wrote into the `REVISION` file on the buildbot. Specifying this revision here ensures that you release a consistent set of build products. This script will build the entire engine in two configurations, and so will take a while.
 
 Documentation
