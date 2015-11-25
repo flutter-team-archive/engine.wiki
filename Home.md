@@ -6,4 +6,4 @@
    [the main Flutter repository](https://github.com/flutter/flutter/blob/master/CONTRIBUTING.md).
 
  - For information about contributing code to the engine itself, please see
-   [CONTRIBUTING.md](CONTRIBUTING.md).
+   [CONTRIBUTING.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md).
