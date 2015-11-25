@@ -21,7 +21,7 @@ To release these packages, please use the following process on a Linux machine t
  * Land a change in the [buildbot repository](https://github.com/flutter/buildbot) to update the contents of the [REVISION file](https://github.com/flutter/buildbot/blob/master/REVISION) to match the git hash that you just landed. Landing this change will kick the buildbot to upload a number of binaries to Google cloud storage.
  * Run `git clean -f -d` from the root of your repository. (Warning: This may delete files. Run `git clean -n -d` to figure out which ones.)
  * Run `git pull --ff-only && gclient sync` to ensure you're at top-of-tree again (since you just committed a change).
- * Run `git status` to verify that git reports `nothing to commit, working directory clean`.
+ * Run `git status` to verify that git reports `Your branch is up-to-date` and `nothing to commit, working directory clean`.
  * Wait for the buildbot to complete successfully. You can monitor the buildbot's progress on its [Travis status page](https://travis-ci.org/flutter/buildbot). If you want to save some time later, while you wait you can precompile the engine for Android and Linux by running this command:
     * `sky/tools/gn --android --release && ninja -C out/android_Release :dist && sky/tools/gn --release && ninja -C out/Release :dist`
  * Run `./sky/tools/release_engine.py --revision XXXXXXXX` from the root of your repository, where `XXXXXXXX` is the git revision you wrote into the `REVISION` file on the buildbot. Specifying this revision here ensures that you release a consistent set of build products. This script will build the entire engine in two configurations, and so will take a while.
