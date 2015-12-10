@@ -6,6 +6,7 @@
   - Referred to as `SRC_ROOT`
 - Clone the [Flutter](https://github.com/flutter/flutter) Respository
 - Install the [Xcode](https://developer.apple.com/xcode/downloads/), version 7 or later
+- iOS 9 or later [(why?)](https://github.com/flutter/flutter/issues/852)
 
 ## 1: Updating the Engine Repository
 - `git pull --rebase upstream master`
