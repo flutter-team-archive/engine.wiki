@@ -2,11 +2,10 @@
 #### Googler? [Read this...](https://docs.google.com/a/google.com/document/d/1Cjc18xH2qfHAFXmwnf1qHdop9o9t5as9LzB0avhPlj8/edit?usp=sharing)
 ## 0: Prerequisites
 - Install [depot_tools](https://www.chromium.org/developers/how-tos/install-depot-tools)
-- Clone the [Flutter Engine](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) Respository
+- Clone the [Flutter Engine](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) Repository
   - Referred to as `SRC_ROOT`
-- Clone the [Flutter](https://github.com/flutter/flutter) Respository
-- Install the [Xcode](https://developer.apple.com/xcode/downloads/), version 7 or later
-- iOS 9 or later [(why?)](https://github.com/flutter/flutter/issues/852)
+- Install [Xcode](https://developer.apple.com/xcode/downloads/), version 7.2 or later
+- Install iOS 9 or later [(why?)](https://github.com/flutter/flutter/issues/852)
 
 ## 1: Updating the Engine Repository
 - `git pull --rebase upstream master`
