@@ -28,7 +28,7 @@
       - Simulator: `out/ios_sim_Release`
   - From `SRC_ROOT`: `ninja -C <OUT_DIR> -j12`
     - Attention Googlers: If the Goma compiler proxy is setup, use `-j800`
-- The Xcode project files are in `OUT_DIR/SkySDK/FlutterApplication.xcodeproj`
+- The Xcode project files are in `OUT_DIR/Flutter/FlutterApplication.xcodeproj`
 
 ## 3: Running your Flutter project
 
