@@ -32,7 +32,7 @@
 
 ## 3: Running your Flutter project
 
-- See Getting Started for instructions on how to create a Flutter project.
+- See the [Getting Started](http://flutter.io/getting-started/) guide on [flutter.io](http://flutter.io) for instructions on how to create a Flutter project.
 - Use Xcode to open `FlutterApplication.xcodeproj`
 - In Xcode, `Select Project -> FlutterApplication Target -> Build Settings -> FLUTTER_APPLICATION_PATH`
   - Set this path to to be the path to your Flutter project
