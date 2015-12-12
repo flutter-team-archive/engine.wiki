@@ -25,7 +25,7 @@ To release these packages, please use the following process on a Linux machine t
  * Wait for the buildbot to complete successfully. You can monitor the buildbot's progress on its [Travis status page](https://travis-ci.org/flutter/buildbot). If you want to save some time later, while you wait you can precompile the engine for Android and Linux by running this command:
     * `sky/tools/gn --android --release && ninja -C out/android_Release :dist && sky/tools/gn --release && ninja -C out/Release :dist`
  * Run `./sky/tools/release_engine.py --revision XXXXXXXX` from the root of your repository, where `XXXXXXXX` is the git revision you wrote into the `REVISION` file on the buildbot. Specifying this revision here ensures that you release a consistent set of build products. This script will build the entire engine in two configurations, and so will take a while.
- * Now roll the engine dependency in the flutter/flutter repository by updating [https://github.com/flutter/flutter/blob/master/packages/flutter/pubspec.yaml](this pubspec.yaml) to point to 
+ * Now roll the engine dependency in the flutter/flutter repository by updating [this pubspec.yaml](https://github.com/flutter/flutter/blob/master/packages/flutter/pubspec.yaml) to point to 
 the version you just shipped.
  * Announce to `#flutter` that you have finished.
 
