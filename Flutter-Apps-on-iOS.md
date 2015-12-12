@@ -34,17 +34,11 @@
 
 - See the [Getting Started](http://flutter.io/getting-started/) guide on [flutter.io](http://flutter.io) for instructions on how to create a Flutter project.
 - Use Xcode to open `FlutterApplication.xcodeproj`
-- In Xcode, `Select Project -> FlutterApplication Target -> Build Settings -> FLUTTER_APPLICATION_PATH`
-  - Set this path to to be the path to your Flutter project
-- In Xcode, `Select Project -> FlutterApplication Target -> Build Settings -> FLUTTER_ROOT`
-  - Set this path to to be the path to your Flutter (__NOT__ engine) repository
+- In Xcode, open `Local.xcconfig`
+  - Update the the following variables:
+    - `DART_SDK_PATH`: Path the dart SDK. The tools will will look for the `dart` and `pub` tools in the `bin` directory at this path
+    - `FLUTTER_APPLICATION_PATH`: The path to Flutter application project containing your Dart code.
+    - `FLUTTER_ROOT`: The path to the checkout of the Flutter repository (__NOT__ engine)
 - Build and Run from Xcode as usual
-  - Use the "play" button in the Xcode UI or Cmd-R
-    - Make sure to select the `Runner` scheme. See screenshot.
+  - Use the "Play" button in the Xcode UI or `Cmd-R`
   - You can only run on the device variant the Xcode project was built for
-
-![Xcode Scheme](https://monosnap.com/file/jVTPdTzBV0su8lPC4EkAcyB20cemPU.png)
-![Xcode Setup](https://monosnap.com/file/UpgvuCuVrh9A7c7boUmeXUHAq4el83.png)
-
-## Walkthrough
-[![Screencast](http://img.youtube.com/vi/GZELASqmWGg/0.jpg)](http://www.youtube.com/watch?v=GZELASqmWGg)
