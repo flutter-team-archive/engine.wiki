@@ -9,7 +9,7 @@
 
 ## 1: Updating the Engine Repository
 - `git pull --rebase upstream master`
-- `git clean -fdx` (the state of the repository is currently in flux. Just to be safe.)
+- `git clean -fdx`
 - `cd SRC_ROOT`
 - `gclient sync`
 
