@@ -1,5 +1,5 @@
 #### _If you already have the FlutterApplication.xcodeproj, skip to step 3._
-#### Googler? [Read this...](https://docs.google.com/a/google.com/document/d/1Cjc18xH2qfHAFXmwnf1qHdop9o9t5as9LzB0avhPlj8/edit?usp=sharing)
+Googler? [Read this...](https://docs.google.com/a/google.com/document/d/1Cjc18xH2qfHAFXmwnf1qHdop9o9t5as9LzB0avhPlj8/edit?usp=sharing) (use your @google.com account)
 ## 0: Prerequisites
 - Install [depot_tools](https://www.chromium.org/developers/how-tos/install-depot-tools)
 - Clone the [Flutter Engine](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) Repository
