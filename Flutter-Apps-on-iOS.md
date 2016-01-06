@@ -1,6 +1,7 @@
-#### _If you already have the FlutterApplication.xcodeproj, skip to step 3._
-Googler? [Read this...](https://docs.google.com/a/google.com/document/d/1Cjc18xH2qfHAFXmwnf1qHdop9o9t5as9LzB0avhPlj8/edit?usp=sharing) (use your @google.com account)
+##### The steps on this page only apply if you are actively working on the engine. if no, use `fluter ios --init` from the Flutter project directory to have the Xcode project setup for you.
+
 ## 0: Prerequisites
+- _Googler? [Read this first](https://docs.google.com/a/google.com/document/d/1Cjc18xH2qfHAFXmwnf1qHdop9o9t5as9LzB0avhPlj8/edit?usp=sharing) (use your @google.com account)_
 - Install [depot_tools](https://www.chromium.org/developers/how-tos/install-depot-tools)
 - Clone the [Flutter Engine](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) Repository
   - Referred to as `SRC_ROOT`
