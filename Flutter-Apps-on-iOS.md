@@ -1,4 +1,4 @@
-##### The steps on this page only apply if you are actively working on the engine. if no, use `fluter ios --init` from the Flutter project directory to have the Xcode project setup for you.
+##### The steps on this page only apply if you are actively working on the engine. If not, use `fluter ios --init` from the Flutter project directory to have the Xcode project setup for you.
 
 ## 0: Prerequisites
 - _Googler? [Read this first](https://docs.google.com/a/google.com/document/d/1Cjc18xH2qfHAFXmwnf1qHdop9o9t5as9LzB0avhPlj8/edit?usp=sharing) (use your @google.com account)_
