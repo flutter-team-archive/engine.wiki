@@ -9,6 +9,7 @@ The `engine` repo publishes two pub packages:
 To release these packages, please use the following process on a Linux machine that has [previously been configured](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) to build the engine for Android:
 
  * Verify that you have `gsutil` [installed](https://cloud.google.com/storage/docs/gsutil_install).
+ * Verify that you have access to the `flutter_infra` bucket and that the iOS bot has finished generating artifacts for the engine revision you want to publish.
  * Verify that you are in the mojo-team group so that you can upload to Google Cloud Storage.
  * Verify that you have permission to upload the [`sky_engine`](https://pub.dartlang.org/packages/sky_engine) and [`sky_services`](https://pub.dartlang.org/packages/sky_services) Dart pub packages by looking at the list of "uploaders" on those pages. Anyone on that list can add you by running `pub uploader --package packagename add yourusername@gmail.com` where "packagename" is one of those package names and the e-mail address is the e-mail address associated with your Google e-mail account (this is authenticated with OAuth).
  * Announce on the `#flutter` IRC channel that you are doing a release ("revving engine").
