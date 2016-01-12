@@ -29,26 +29,6 @@ To release these packages, please use the following process on a Linux machine t
 the version you just shipped.
  * Announce to `#flutter` that you have finished.
 
-Documentation
--------------
-
-**These instructions have not been updated yet to account for the flutter.git repository**
-
-To update the documentation to the new version (you need to be a member of the [deployers team for the domokit organization](https://github.com/orgs/domokit/teams/deployers) to do this):
- * If you haven't already, clone the documentation site repository:
-   * `git clone git@github.com:domokit/domokit.github.io.git`
-   * The instructions below assume that this is a peer to the directory containing the `src` directory of your `flutter/engine` repository.
- * Go to the root of your `domokit.github.io` repository and make sure it's up to date with no local modifications (`git pull --ff-only`).
- * `rm -rf docs/sky/` (delete the previous documentation)
- * Go to the root of your local `flutter/engine` repository.
- * `rm -rf sky/packages/sky/doc/api` (delete the previously generated documentation, if any)
- * `sky/tools/skydoc.py` to generate the documentation locally.
- * `mv sky/packages/sky/doc/api ../../domokit.github.io/docs/sky` (i.e. move `sky/packages/sky/doc/api` in your `engine` repository to `docs/sky` in your `domokit.github.io` repository)
- * `cd ../../domokit.github.io` (change to the root of your `domokit.github.io` repository)
- * `git add docs/sky`
- * Run `git status` and verify that the output has lots of "modified" lines (rather than only "added" lines)
- * `git commit -m"update docs" && git push origin` to commit the new docs. The site should go live shortly afterwards.
-
 Material Design Icons
 ---------------------
 
