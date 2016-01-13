@@ -8,9 +8,7 @@ The `engine` repo publishes two pub packages:
 
 To release these packages, please use the following process on a Linux machine that has [previously been configured](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) to build the engine for Android:
 
- * Verify that the iOS Buildbot has successfully finished an integration for the Engine revision.
-   * If successful, the bot uploads build artifacts to https://storage.googleapis.com/flutter_infra/flutter/ENGINE_REVISION_HERE/ios/FlutterXcode.zip. If you can access that, you are good to go.
-   * The bot is slow and may have skipped over the specific revision. Force a build for that particular revision at http://208.52.189.105:8010
+ * Verify that the [iOS Buildbot](http://208.52.189.105:8010/waterfall) is green
  * Verify that you have `gsutil` [installed](https://cloud.google.com/storage/docs/gsutil_install).
  * Verify that you are in the mojo-team group so that you can upload to Google Cloud Storage.
  * Verify that you have permission to upload the [`sky_engine`](https://pub.dartlang.org/packages/sky_engine) and [`sky_services`](https://pub.dartlang.org/packages/sky_services) Dart pub packages by looking at the list of "uploaders" on those pages. Anyone on that list can add you by running `pub uploader --package packagename add yourusername@gmail.com` where "packagename" is one of those package names and the e-mail address is the e-mail address associated with your Google e-mail account (this is authenticated with OAuth).
@@ -21,6 +19,9 @@ To release these packages, please use the following process on a Linux machine t
  * Optional: Update the mojo_sdk dependency in the `pubspec.yaml` file for `sky/packages/sky_services`.
  * Run `gclient sync` to ensure that the edits to `pubspec.yaml` files are grammatically correct.
  * Review and land the changes in your tree (which should only be changes to `pubspec.yaml` files). Commit message can just be "rev engine".
+ * Wait and verify that the [iOS Buildbot](http://208.52.189.105:8010/waterfall) has successfully uploaded artifacts for the engine rev.
+   * If successful, the bot uploads build artifacts to https://storage.googleapis.com/flutter_infra/flutter/ENGINE_REVISION_HERE/ios/FlutterXcode.zip. If you can access that, you are good to go.
+   * The bot is slow and may have skipped over the specific revision. Force a build for that particular revision.
  * Land a change in the [buildbot repository](https://github.com/flutter/buildbot) to update the contents of the [REVISION file](https://github.com/flutter/buildbot/blob/master/REVISION) to match the git hash that you just landed. Landing this change will kick the buildbot to upload a number of binaries to Google cloud storage.
  * Run `git clean -f -d` from the root of your repository. (Warning: This may delete files. Run `git clean -n -d` to figure out which ones.)
  * Run `git pull --ff-only && gclient sync` to ensure you're at top-of-tree again (since you just committed a change).
