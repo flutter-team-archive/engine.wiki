@@ -19,15 +19,15 @@ To release these packages, please use the following process on a Linux machine t
  * Optional: Update the mojo_sdk dependency in the `pubspec.yaml` file for `sky/packages/sky_services`.
  * Run `gclient sync` to ensure that the edits to `pubspec.yaml` files are grammatically correct.
  * Review and land the changes in your tree (which should only be changes to `pubspec.yaml` files). Commit message can just be "rev engine".
- * Wait and verify that the [iOS Buildbot](http://208.52.189.105:8010/waterfall) has successfully uploaded artifacts for the engine rev.
-   * If successful, the bot uploads build artifacts to https://storage.googleapis.com/flutter_infra/flutter/ENGINE_REVISION_HERE/ios/FlutterXcode.zip. If you can access that, you are good to go.
-   * The bot is slow and may have skipped over the specific revision. Force a build for that particular revision.
  * Land a change in the [buildbot repository](https://github.com/flutter/buildbot) to update the contents of the [REVISION file](https://github.com/flutter/buildbot/blob/master/REVISION) to match the git hash that you just landed. Landing this change will kick the buildbot to upload a number of binaries to Google cloud storage.
  * Run `git clean -f -d` from the root of your repository. (Warning: This may delete files. Run `git clean -n -d` to figure out which ones.)
  * Run `git pull --ff-only && gclient sync` to ensure you're at top-of-tree again (since you just committed a change).
  * Run `git status` to verify that git reports `Your branch is up-to-date` and `nothing to commit, working directory clean`.
  * Wait for the buildbot to complete successfully. You can monitor the buildbot's progress on its [Travis status page](https://travis-ci.org/flutter/buildbot). This currently usually takes around 38 minutes, but can take longer (e.g. if one of the build bots gets dequeued half-way through a run). If you want to save some time later, while you wait you can precompile the engine for Android and Linux by running this command:
     * `sky/tools/gn --android --release && ninja -C out/android_Release :dist && sky/tools/gn --release && ninja -C out/Release :dist`
+ * Wait and verify that the [iOS Buildbot](http://208.52.189.105:8010/waterfall) has successfully uploaded artifacts for the engine rev.
+   * If successful, the bot uploads build artifacts to https://storage.googleapis.com/flutter_infra/flutter/ENGINE_REVISION_HERE/ios/FlutterXcode.zip. If you can access that, you are good to go.
+   * The bot is slow and may have skipped over the specific revision. Force a build for that particular revision.
  * Run `./sky/tools/release_engine.py --revision XXXXXXXX` from the root of your repository, where `XXXXXXXX` is the git revision you wrote into the `REVISION` file on the buildbot. Specifying this revision here ensures that you release a consistent set of build products. This script will build the entire engine in two configurations, and so will take a while.
  * Now roll the engine dependency in the flutter/flutter repository by updating [this pubspec.yaml](https://github.com/flutter/flutter/blob/master/packages/flutter/pubspec.yaml) to point to 
 the version you just shipped.
