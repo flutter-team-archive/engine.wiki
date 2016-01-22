@@ -8,7 +8,7 @@ Flutter's engine is designed to be portable.  Here is a list of our high-level d
 - OpenGLES2 or 3. (Can render entirely in software, but it's slow.)
 - EGL-like-thing for context creation, etc. (already plumbing for GLX, EGL, MGL, etc.)
 see https://github.com/flutter/engine/tree/master/sky/shell/gpu/direct
-- Fonts (e.g. fontconfig and freetype, or android ones, etc.) used by sky/engine
+- Fonts (e.g. fontconfig and freetype, or android ones, etc.) used by [sky/engine](https://github.com/flutter/engine/tree/master/sky/engine)
 
 [sky/services/vsync](https://github.com/flutter/engine/tree/master/sky/services/vsync) (optional, but you really want this)
 - vsync callback
