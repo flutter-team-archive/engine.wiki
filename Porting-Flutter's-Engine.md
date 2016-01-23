@@ -10,7 +10,7 @@ Flutter's engine is designed to be portable.  Here is a list of our high-level d
 see https://github.com/flutter/engine/tree/master/sky/shell/gpu/direct
 - Fonts (e.g. fontconfig and freetype, or android ones, etc.) used by [sky/engine](https://github.com/flutter/engine/tree/master/sky/engine)
 
-[sky/services/vsync](https://github.com/flutter/engine/tree/master/sky/services/vsync) (optional, but you really want this)
+[sky/services/vsync](https://github.com/flutter/engine/tree/master/sky/services/vsync) (optional, but you really want this to go fast)
 - vsync callback
 
 [sky/services/engine](https://github.com/flutter/engine/tree/master/sky/services/engine) (required):
