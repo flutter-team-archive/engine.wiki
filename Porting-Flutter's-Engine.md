@@ -1,10 +1,6 @@
-Flutter's engine is designed to be portable.  Here is a list of our high-level dependencies by code region.
+Flutter's engine is designed to be portable.  We don't have a single porting interface, but this wiki attempts to document the engine's dependencies at a high level.
 
-Flutter's engine currently runs in the following environments:
-- Android
-- iOS
-- Mac
-- Linux (headless/no graphics)
+##Dependencies by Code Region
 
 [base/](https://github.com/flutter/engine/tree/master/base) (required)
 - event loop
@@ -24,3 +20,10 @@ see https://github.com/flutter/engine/tree/master/sky/shell/gpu/direct
 
 [services/keyboard](https://github.com/flutter/engine/tree/master/services/keyboard) (optional)
 - keyboard input [linux and android](https://github.com/flutter/engine/tree/master/services/keyboard) [ios](https://github.com/flutter/engine/tree/master/sky/services/keyboard)
+
+##Known Ports
+
+- Android
+- iOS
+- Mac
+- Linux (headless/no graphics)
