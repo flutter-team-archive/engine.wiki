@@ -28,9 +28,9 @@ To release these packages, please use the following process on a Linux machine t
  * Wait and verify that the [iOS Buildbot](http://208.52.189.105:8010/waterfall) has successfully uploaded artifacts for the engine rev.
    * If successful, the bot uploads build artifacts to https://storage.googleapis.com/flutter_infra/flutter/ENGINE_REVISION_HERE/ios/FlutterXcode.zip. If you can access that, you are good to go.
    * The bot may have skipped over the specific revision. Force a build for that particular revision.
- * Run `./sky/tools/release_engine.py --revision XXXXXXXX` from the root of your repository, where `XXXXXXXX` is the git revision you wrote into the `REVISION` file on the buildbot. Specifying this revision here ensures that you release a consistent set of build products. This script will build the entire engine in two configurations, and so will take a while.
+ * Run `./sky/tools/release_engine.py --revision XXXXXXXX` from the root of your repository, where `XXXXXXXX` is the git revision you wrote into the `REVISION` file on the buildbot. Specifying this revision here ensures that you release a consistent set of build products. This script will build the entire engine in two configurations, and so will take a while. Once the build is done, the script will upload some binaries to cloud storage and publish the `sky_engine` and `sky_services` packages.
  * Now roll the engine dependency in the flutter/flutter repository by updating [this pubspec.yaml](https://github.com/flutter/flutter/blob/master/packages/flutter/pubspec.yaml) to point to 
-the version you just shipped.
+the version you just shipped.  To see the new pub packages, run `./dev/update_packages.dart`.
  * Announce to `#flutter` that you have finished.
 
 Material Design Icons
