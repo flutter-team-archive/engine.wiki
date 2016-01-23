@@ -23,7 +23,7 @@ see https://github.com/flutter/engine/tree/master/sky/shell/gpu/direct
 
 ##Known Ports
 
-- Android
-- iOS
+- Android (Jelly Bean, v16, 4.1.x or newer)
+- iOS devices and simulators (iOS 8.0+)
 - Mac
 - Linux (headless/no graphics)
