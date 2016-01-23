@@ -1,5 +1,11 @@
 Flutter's engine is designed to be portable.  Here is a list of our high-level dependencies by code region.
 
+Flutter's engine currently runs in the following environments:
+- Android
+- iOS
+- Mac
+- Linux (headless/no graphics)
+
 [base/](https://github.com/flutter/engine/tree/master/base) (required)
 - event loop
 - file system (also used by dart:io)
