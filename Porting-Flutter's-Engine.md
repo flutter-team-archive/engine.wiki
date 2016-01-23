@@ -1,10 +1,10 @@
 Flutter's engine is designed to be portable.  Here is a list of our high-level dependencies by code region.
 
-[base/](https://github.com/flutter/engine/tree/master/base)
+[base/](https://github.com/flutter/engine/tree/master/base) (required)
 - event loop
 - file system (also used by dart:io)
 
-[skia/](https://github.com/flutter/engine/tree/master/skia)
+[skia/](https://github.com/flutter/engine/tree/master/skia) (required to draw to the screen, not for headless unittests)
 - OpenGLES2 or 3. (Can render entirely in software, but it's slow.)
 - EGL-like-thing for context creation, etc. (already plumbing for GLX, EGL, MGL, etc.)
 see https://github.com/flutter/engine/tree/master/sky/shell/gpu/direct
