@@ -5,7 +5,7 @@ These instructions describe how to use Atom to work on the `flutter/engine` repo
  - (Mac only) Launch Atom and in the `Atom` menu, select `Install Shell Commands`.
 
  - In a terminal, run:
-   - `apm install linter dartlang`
+   - `apm install dartlang flutter`
 
  - In Atom:
   - Open `Settings`
