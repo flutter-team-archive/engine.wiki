@@ -31,6 +31,7 @@ To release these packages, please use the following process on a Linux machine t
  * Run `./sky/tools/release_engine.py --revision XXXXXXXX` from the root of your repository, where `XXXXXXXX` is the git revision you wrote into the `REVISION` file on the buildbot. Specifying this revision here ensures that you release a consistent set of build products. This script will build the entire engine in two configurations, and so will take a while. Once the build is done, the script will upload some binaries to cloud storage and publish the `sky_engine` and `sky_services` packages.
  * Now roll the engine dependency in the flutter/flutter repository by updating [this pubspec.yaml](https://github.com/flutter/flutter/blob/master/packages/flutter/pubspec.yaml) to point to 
 the version you just shipped.  To see the new pub packages, run `./dev/update_packages.dart`.
+ * Update the Dart dependency in [the flutter repo](https://github.com/flutter/flutter/tree/master/bin/cache/dart-sdk.version) to match the version number in [the engine repo](https://github.com/flutter/engine/blob/master/tools/dart/update.py).
  * Update the engine version in [config.yaml](https://github.com/flutter/firebase-dart/blob/master/lib/config.yaml) for firebase-dart. (This is a temporary workaround until mojoms can move into the firebase-dart project.)
  * Announce to `#flutter` that you have finished.
 
