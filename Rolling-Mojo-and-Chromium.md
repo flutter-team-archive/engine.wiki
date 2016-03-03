@@ -1,4 +1,4 @@
-This page describes the process for rolling new versions of Mojo and Chromium into Flutter.
+This page describes the process for rolling new versions of Mojo into Flutter.
 
 Mojo
 ----
@@ -20,8 +20,3 @@ Mojo
     - `sky/tools/gn --android`
     - `ninja -C out/android_Debug`
  - Once you are satisfied that your roll works, create a pull request and land the roll using the normal process for contributing code to Flutter.
-
-Chromium
---------
-
-The process for rolling Chromium into Flutter is similar to the process for rolling Mojo into Flutter but is not yet documented.
