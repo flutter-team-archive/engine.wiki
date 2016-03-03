@@ -1,8 +1,5 @@
 This page describes the process for rolling new versions of Mojo into Flutter.
 
-Mojo
-----
-
  - Update your Flutter checkout to tip-of-tree.
  - In your Flutter checkout, create a branch to work with: `git checkout upstream/master -tb roll_mojo`
  - Clean your Flutter checkout (e.g., `git clean -fd`) such that `git status` reports `working directory clean`
