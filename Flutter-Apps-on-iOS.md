@@ -25,7 +25,8 @@
 - Generating the Xcode project
   - Locate your OUT_DIR
     - Depending on the target above, the `OUT_DIR` directory will be one of
-      - arm64 or armv7: `out/ios_Release`
+      - arm64: `out/ios_Release`
+      - armv7: `out/ios_Release_armv7`
       - Simulator: `out/ios_sim_Release`
   - From `SRC_ROOT`: `ninja -C <OUT_DIR> -j12`
     - Attention Googlers: If the Goma compiler proxy is setup, use `-j800`
