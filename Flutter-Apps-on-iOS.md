@@ -10,21 +10,21 @@
 
 ## 1: Updating the Engine Repository
 - `git pull --rebase upstream master`
-- `git clean -fdx`
+- `git clean -fdx` (careful, this will delete files in your repo!)
 - `cd SRC_ROOT`
 - `gclient sync`
 
 ## 2: Creating the Xcode project bundle
 - Picking a build target
-  - For iOS Devices (arm64): `sky/tools/gn --ios --release`
+  - For iOS Devices (arm64): `sky/tools/gn --ios --runtime-mode=release`
     - You probably want this option.
-  - For iOS Devices (armv7): `sky/tools/gn --ios --ios-force-armv7 --release`
+  - For iOS Devices (armv7): `sky/tools/gn --ios --ios-force-armv7 --runtime-mode=release`
     - This is if you have an older (2012 or before) iPod Touch or iPhone.
       (We currently do not have universal builds.)
-  - For iOS Simulator: `sky/tools/gn --ios --simulator --release`
+  - For iOS Simulator: `sky/tools/gn --ios --simulator --runtime-mode=release`
 - Generating the Xcode project
   - Locate your OUT_DIR
-    - Depending on the target above, the `OUT_DIR` directory will be one of
+    - Depending on the target above, the `OUT_DIR` directory will be one of (THIS MIGHT BE OUT OF DATE)
       - arm64: `out/ios_Release`
       - armv7: `out/ios_Release_armv7`
       - Simulator: `out/ios_sim_Release`
