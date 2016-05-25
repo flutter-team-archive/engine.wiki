@@ -1,3 +1,5 @@
+These notes are for members of the Flutter team handling crashes in AOT Dart code on iOS. If you're seeing a crash in AOT (`--release` or `--profile`) builds but aren't up to compiling your own engine, then please disregard these steps and just [file a bug](https://github.com/flutter/flutter/issues/new) for us to deal with. Thanks!
+
 * Prepare a reduced test case.
 * Compile the engine in profile mode and disable optimizations for symbolicated traces.
   * `sky/tools/gn --ios --unopt --runtime-mode profile; ninja -C out/ios_profile_unopt -j800`.
