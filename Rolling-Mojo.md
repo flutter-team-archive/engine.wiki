@@ -11,9 +11,9 @@ This page describes the process for rolling new versions of Mojo into Flutter.
  - Locally commit the change to `DEPS` and `pubspec.yaml`.
  - Run `gclient sync` to ensure that the dependencies are up to date.
  - The `roll.py` script will create a few commits in your branch that update the Mojo revision. We now need to validate that we didn't break anything:
-    - `sky/tools/gn --debug`
-    - `ninja -C out/Debug`
+    - `sky/tools/gn --runtime-mode=debug --unoptimized`
+    - `ninja -C out/host_debug_unopt`
     - In your flutter.git checkout: `flutter test --debug --flutter-repo`
-    - `sky/tools/gn --android`
-    - `ninja -C out/android_Debug`
+    - `sky/tools/gn --android --runtime-mode=debug --unoptimized`
+    - `ninja -C out/android_debug_unopt`
  - Once you are satisfied that your roll works, create a pull request and land the roll using the normal process for contributing code to Flutter.
