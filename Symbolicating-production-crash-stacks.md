@@ -17,6 +17,8 @@ The symbols for android-arm are at https://storage.cloud.google.com/flutter_infr
 `/Users/eseidel/Library/Android/sdk/ndk-bundle//toolchains/arm-linux-androideabi-4.9/prebuilt/darwin-x86_64/bin/arm-linux-androideabi-addr2line -e libsky_shell.so 00015584 000152f4`
 I've had this work in other bugs (https://github.com/flutter/flutter/issues/4930, https://github.com/flutter/flutter/issues/490) will need to figure out what's going wrong.
 
+**I was successful at using ~/Android/sdk/ndk-bundle/ndk-stack to symbolicate in https://github.com/flutter/flutter/issues/7182.**
+
 
 ### Expanding Git Revisions
 There must be a better way, but for now I go to a commit page with the short commit as the last fragment of the URL:
