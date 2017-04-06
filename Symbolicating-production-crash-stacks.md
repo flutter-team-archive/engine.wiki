@@ -26,3 +26,14 @@ ndk-stack appears to require having the leading `*** *** *** *** *** *** *** ***
 There must be a better way, but for now I go to a commit page with the short commit as the last fragment of the URL:
 (e.g. https://github.com/flutter/flutter/commit/9cb914df1) and then find the full revision on the page.
 Same for Engine (e.g. https://github.com/flutter/engine/commit/2a13567).
+
+
+## Symbolicating local builds
+
+If you have made your own builds, you can use ndk-stack directly:
+
+```
+# dev/engine is where your engine's .gclient file is
+# android_debug_unopt is whatever build of your engine you are using
+adb logcat | ./dev/engine/src/third_party/android_tools/ndk/prebuilt/linux-x86_64/bin/ndk-stack -sym dev/engine/src/out/android_debug_unopt
+```
