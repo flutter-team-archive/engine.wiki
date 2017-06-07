@@ -1,6 +1,8 @@
+*Note:* This page is out of date. We have filed [this issue](https://github.com/flutter/flutter/issues/10435) to fix up this page. In the meantime, if you're curious about porting Flutter, please email us at flutter-dev@googlegroups.com. Thank you!
+
 Flutter's engine is designed to be portable.  We don't have a single porting interface, but this wiki attempts to document the engine's dependencies at a high level.
 
-##Dependencies by Code Region
+## Dependencies by Code Region
 
 [base/](https://github.com/flutter/engine/tree/master/base) (required)
 - event loop
@@ -21,7 +23,7 @@ see https://github.com/flutter/engine/tree/master/sky/shell/gpu/direct
 [services/keyboard](https://github.com/flutter/engine/tree/master/services/keyboard) (optional)
 - keyboard input [linux and android](https://github.com/flutter/engine/tree/master/services/keyboard) [ios](https://github.com/flutter/engine/tree/master/sky/services/keyboard)
 
-##Known Ports
+## Known Ports
 
 - Android (Jelly Bean, v16, 4.1.x or newer)
 - iOS devices and simulators (iOS 8.0+)
