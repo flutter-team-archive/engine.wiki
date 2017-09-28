@@ -14,8 +14,11 @@
 * The command line invocation will fail because the Xcode project is configured to look for `aarch64` binaries.
 * Launch the `Runner.xcworkspace` file in the `ios` directory.
 * Set `TARGETS - Runner - Build Settings - Architecture` to armv7 as shown.
+![TARGETS - Runner - Build Settings - Architecture](https://monosnap.com/file/pNMCf0eSRYk366btUY4yNFDMZmo51U.png)
 * Repeat the same steps for all targets in the Pods workspace as shown.
+![Pods](https://monosnap.com/file/NLyWioxtXHefzcvUe5rwEMNBhsGJDu.png)
 * Remove the Thin Binary build phase from the Runner workspace as shown below. Our assets are already thin.
+![Thin Binary](https://monosnap.com/file/5ZfHeRt6LfTE9zkvJIve2zwZGUQWAs.png)
 * [This issue in the Dart SDK](https://github.com/dart-lang/sdk/issues/30879) needs to be fixed and landed before you can continue. Optionally, you can apply [this patch](https://dart-review.googlesource.com/c/sdk/+/8242) yourself and continue.
 * Apply [this patch](https://gist.github.com/chinmaygarde/b5d0455ce497e9c0086fa8f0bc39a3ed) to the Flutter repository to ensure that the correct architecture application binary is prepared.
 * Hit Play in Xcode and wait for Xcode to launch the application on the device.
