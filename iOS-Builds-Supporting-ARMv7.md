@@ -20,5 +20,5 @@
 * Remove the Thin Binary build phase from the Runner workspace as shown below. Our assets are already thin.
 ![Thin Binary](https://monosnap.com/file/5ZfHeRt6LfTE9zkvJIve2zwZGUQWAs.png)
 * [This issue in the Dart SDK](https://github.com/dart-lang/sdk/issues/30879) needs to be fixed and landed before you can continue. Optionally, you can apply [this patch](https://dart-review.googlesource.com/c/sdk/+/8242) yourself and continue.
-* Apply [this patch](https://gist.github.com/chinmaygarde/b5d0455ce497e9c0086fa8f0bc39a3ed) to the Flutter repository to ensure that the correct architecture application binary is prepared.
+* Apply [this patch](https://gist.github.com/chinmaygarde/b5d0455ce497e9c0086fa8f0bc39a3ed) to the Flutter repository to ensure that the correct architecture application binary is prepared. (Also replace arm64 to armv7 in packages/flutter_tools/lib/src/ios/mac.dart)
 * Hit Play in Xcode and wait for Xcode to launch the application on the device.
