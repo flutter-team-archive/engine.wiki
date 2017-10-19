@@ -1,3 +1,4 @@
+# Welcome to the Flutter engine wiki!
 
  - For information about using Flutter to build apps, please see
    the [getting started guide](http://flutter.io/getting-started/).
@@ -7,3 +8,25 @@
 
  - For information about contributing code to the engine itself, please see
    [CONTRIBUTING.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md).
+
+The links to the right list pages with information about the Engine and our engineering processes.
+
+## Architecture notes
+
+Flutter combines [a Dart framework](https://github.com/flutter/flutter) with a rendering engine. This repository is where we develop Flutter's engine.
+
+Flutter's engine combines takes core technologies, Skia, a 2D graphics rendering library, and Dart, a VM for a garbage-collected object-oriented language, and hosts them in a shell. Different platforms have different shells, for example we have shells for [Android](https://github.com/flutter/engine/tree/master/shell/platform/android) and [iOS](https://github.com/flutter/engine/tree/master/shell/platform/darwin). We also have an [embedder API](https://github.com/flutter/engine/tree/master/shell/platform/embedder) which allows Flutter's engine to be used as a library.
+
+The shells implement platform-specific code such as communicating with IMEs (on-screen keyboards) and the system's application lifecycle events.
+
+The Dart VM implements the normal Dart core libraries, plus an additional library called `dart:ui` to provide low-level access to Skia features and the shell. The shells can also communicate directly to Dart code via [Platform Channels](https://flutter.io/platform-channels/) which bypass the engine.
+
+Flutter has several threads; the shell code runs on the system's "main UI thread", the Dart library runs the Dart application code in a second thread, and Skia runs on a third thread (the "GPU" thread, because it talks to the GPU). We also execute I/O and image decoding on separate threads.
+
+### Text rendering
+
+Our text rendering stack is as follows:
+
+- A minikin derivative we call libtxt (font selection, bidi, line breaking).
+- HarfBuzz (glyph selection, shaping).
+- Skia (rendering/GPU back-end), which uses FreeType for font rendering on Android and Fuchsia, and CoreGraphics for font rendering on iOS.
