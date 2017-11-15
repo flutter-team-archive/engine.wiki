@@ -1,6 +1,7 @@
 Skia must be rolled in the Flutter as well as Fuchsia build roots. So make sure you follow all directions to setup development for both the [Flutter Engine](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) and [Fuchsia](https://fuchsia.googlesource.com/docs/+/master/getting_started.md).
 
 1. Update the Skia dependency in **flutter/DEPS**.
+1. Run **flutter/travis/licenses.sh** to update the licenses
 1. **gclient sync** new dependencies and update existing call sites to match new API.
 1. Land the change on **flutter/engine**. The default Fuchsia target is now broken.
 1. Switch to the Fuchsia build root and perform a **jiri update**.
