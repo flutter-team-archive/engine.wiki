@@ -2,11 +2,11 @@
 2.  Select a target Dart revision, typically use the latest revision:
 https://github.com/dart-lang/sdk/commits/master
 Or if reasonably current, the latest release tag:
-https://github.com/dart-lang/sdk/releases
+https://github.com/dart-lang/sdk/releases. When using particular revision(rather than release tag), check https://build.chromium.org/p/client.dart/console that the tests for that revision have all passed(all green).
 3. Update flutter/engine/DEPS to match:
 https://github.com/flutter/engine/blob/master/DEPS#L26
-As well as all dart depedent DEPS using the values in the corresponding `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`.
+As well as all dart dependent DEPS using the values in the corresponding `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `flutter/engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically.
 4.  Build the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) instructions.
 5.  Post the pull request, wait for Travis to roll green.
 6.  Ideally also update flutter/flutter[roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process).
-6.  Ideally also update the Dart SDK in flutter/flutter, by updating [`dart-sdk.version`](https://github.com/flutter/flutter/blob/master/bin/internal/dart-sdk.version) to the closest matching Dart SDK stable or dev build.
+6.  You can also also update the Dart SDK in flutter/flutter, by updating [`dart-sdk.version`](https://github.com/flutter/flutter/blob/master/bin/internal/dart-sdk.version) to the closest matching Dart SDK stable or dev build. Note that guiding principle for keeping `dart-sdk.version`(used by flutter tools) different from `dart_revision` in `engine/flutter/DEPS`(used by engine and by flutter tools for `--preview-dart-2` kernel generation) is that while there is no choice for engine(it has to stay on the bleeding edge of dart sdk), flutter tools should not be exposed to bleeding edge regressions (in analyzer and such).
