@@ -1,17 +1,18 @@
 1.  Follow [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) to get a flutter/engine checkout.  Make sure it's up to date (`git pull --rebase && gclient sync`) and builds cleanly by following the instructions here [https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#android-cross-compiling-from-mac-or-linux](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#android-cross-compiling-from-mac-or-linux) 
-2.  Select a target Dart revision, typically use the latest revision:
-https://github.com/dart-lang/sdk/commits/master
-Or if reasonably current, the latest release tag:
-https://github.com/dart-lang/sdk/releases. When using particular revision(rather than release tag), check https://build.chromium.org/p/client.dart/console that the tests for that revision have all passed(all green).
-3. Follow the instructions here [https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#contributing-code](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#contributing-code) to create a patch for updating flutter/engine/DEPS to match:
+2.  Follow the instructions here [https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#contributing-code](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#contributing-code) to create a patch for updating the dart revision. Select a target Dart revision, typically use the latest revision from :
+https://github.com/dart-lang/sdk/commits/master. Check https://build.chromium.org/p/client.dart/console that the tests for that revision have all passed(all green).
+3.  Update flutter/engine/DEPS to match:
 https://github.com/flutter/engine/blob/master/DEPS#L26
 As well as all dart dependent DEPS using the values in the corresponding `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `flutter/engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically.
-4.  Build both debug and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) instructions.
-5.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app
+4.  Invoke gclient sync in the src directory to ensure versions corresponding to the DEPS file are synched up
+5.  Build both debug and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) instructions.
+6.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app
     * `cd examples/flutter_gallery`
-    * `flutter run --release --local-engine-src-path <local_engine_path> --local_engine=android_release`
-    * `flutter run --local-engine-src-path <local_engine_path> --local_engine=android_release`
-6.  Post the pull request, wait for Travis to roll green, get a code review of the pull request done and merge the pull request
+    * `flutter run --release --local_engine=android_release`
+    * `flutter run --local_engine=android_debug_unopt`
+In the debug version of the test do a hot-reload and hot-restart of the app
+7.  `git push origin <your_roll_branch_name>`
+8.  Post the pull request, wait for Travis to roll green, get a code review of the pull request done and merge the pull request
 7. Wait for the flutter engine built bot to cycle through your change and it is green, you can monitor this at [https://build.chromium.org/p/client.flutter/console](https://build.chromium.org/p/client.flutter/console)
 7.  Once the bot cycles green go over and update flutter/flutter using the process documented here [roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process). Please pick an engine revision that only has the Dart roll in it.
 
