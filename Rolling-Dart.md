@@ -13,7 +13,7 @@ As well as all dart dependent DEPS using the values in the corresponding `dart/s
     * `flutter run --local-engine-src-path <local_engine_path> --local_engine=android_release`
 6.  Post the pull request, wait for Travis to roll green, get a code review of the pull request done and merge the pull request
 7. Wait for the flutter engine built bot to cycle through your change and it is green, you can monitor this at [https://build.chromium.org/p/client.flutter/console](https://build.chromium.org/p/client.flutter/console)
-7.  Once the bot cycles green go over and update flutter/flutter using the process documented here [roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process).
+7.  Once the bot cycles green go over and update flutter/flutter using the process documented here [roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process). Please pick an engine revision that only has the Dart roll in it.
 
 Note: This next step is not requesred to be done on every roll of Dart into the engine, it is done to update the version of Dart SDK in flutter/flutter
 1.  You can also also update the Dart SDK in flutter/flutter, by updating [`dart-sdk.version`](https://github.com/flutter/flutter/blob/master/bin/internal/dart-sdk.version) to the closest matching Dart SDK stable or dev build. Note that guiding principle for keeping `dart-sdk.version`(used by flutter tools) different from `dart_revision` in `engine/flutter/DEPS`(used by engine and by flutter tools for `--preview-dart-2` kernel generation) is that while there is no choice for engine(it has to stay on the bleeding edge of dart sdk), flutter tools should not be exposed to bleeding edge regressions (in analyzer and such).
