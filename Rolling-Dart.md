@@ -8,6 +8,7 @@ https://github.com/flutter/engine/blob/master/DEPS#L26
 As well as all dart dependent DEPS using the values in the corresponding `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `flutter/engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically.
 4.  Build both debug and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) instructions.
 5.  Test the engine version you just built against the top of tree flutter/flutter version using the --local-engine option against the flutter gallery app
+    ``
     `cd examples/flutter_gallery`
     `flutter run --release --local-engine-src-path <local_engine_path> --local_engine=android_release`
     `flutter run --local-engine-src-path <local_engine_path> --local_engine=android_release`
