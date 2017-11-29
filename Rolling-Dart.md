@@ -14,7 +14,7 @@ In the debug version of the test do a hot-reload and hot-restart of the app
 7.  `git push origin <your_roll_branch_name>`
 8.  Post the pull request, wait for all checks to finish successfully, sometimes checks may fail due to license issues, when this happens run the script `flutter/travis/licenses.sh` in the src directory and follow instructions output by the script.
 9.   Get a code review of the pull request done and merge the pull request
-10.   Wait for the flutter engine built bot to cycle through your change and it is green, you can monitor this at [https://build.chromium.org/p/client.flutter/console](https://build.chromium.org/p/client.flutter/console)
+10.   Wait for the flutter engine build bot to cycle your change and it is green, you can monitor this at [https://build.chromium.org/p/client.flutter/console](https://build.chromium.org/p/client.flutter/console)
 11.  Once the bot cycles green go over and update flutter/flutter using the process documented here [roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process). Please pick an engine revision that only has the Dart roll in it, for this you may have to make two commits first a revision just before the dart roll and next with a revision that has the dart roll in it.
 
 Note: This next step is not requesred to be done on every roll of Dart into the engine, it is done to update the version of Dart SDK in flutter/flutter
