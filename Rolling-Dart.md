@@ -12,6 +12,7 @@ As well as all dart dependent DEPS using the values in the corresponding `dart/s
     * `flutter run --release --local-engine-src-path <local_engine_path> --local_engine=android_release`
     * `flutter run --local-engine-src-path <local_engine_path> --local_engine=android_release`
 6.  Post the pull request, wait for Travis to roll green, get a code review of the pull request done and merge the pull request
+7. Wait for the flutter engine built bot to cycle through your change and it is green, you can monitor this at [https://build.chromium.org/p/client.flutter/console?reload=60](https://build.chromium.org/p/client.flutter/console?reload=60)
 7.  Now go over and update flutter/flutter [roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process).
 
 Note: This next step is not requesred to be done on every roll of Dart into the engine, it is done to update the version of Dart SDK in flutter/flutter
