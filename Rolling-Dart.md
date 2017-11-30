@@ -2,10 +2,11 @@
 
 1.  Follow [CONTRIBUTING.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) to get a flutter/engine checkout.  Make sure it's up to date (`git pull --rebase && gclient sync`) and builds cleanly by following the instructions [here](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#android-cross-compiling-from-mac-or-linux).
 2.  Follow the instructions [here](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#contributing-code) to create a patch for updating the dart revision. Select a target Dart revision, typically use the [latest revision](https://github.com/dart-lang/sdk/commits/master). Check that the tests for that revision have all passed (all green) on the [Dart buildbot](https://build.chromium.org/p/client.dart/console).
-3.  Update `dart_revision` in [DEPS](https://github.com/flutter/engine/blob/master/DEPS) to your selected revision. Also update all Dart-dependent DEPS entries using the corresponding values from `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `flutter/engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically.
-4.  Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up
-5.  Build the debug, profile and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#building-all-the-builds-that-matter-on-linux-and-android) instructions.
-6.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app.
+3.  Update `dart_revision` in [DEPS](https://github.com/flutter/engine/blob/master/DEPS) to your selected revision. Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up.
+4.  Update all Dart-dependent DEPS entries using the corresponding values from `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `flutter/engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically.
+5.  Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up
+6.  Build the debug, profile and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#building-all-the-builds-that-matter-on-linux-and-android) instructions.
+7.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app.
 
 ```
 cd examples/flutter_gallery`
@@ -14,11 +15,11 @@ flutter run --local_engine=android_debug_unopt
 ```
 In the debug version of the test do a hot-reload and hot-restart of the app.
 
-7.  `git push origin <your_roll_branch_name>`
-8.  Post the pull request, wait for all checks to finish successfully, sometimes checks may fail due to license issues, when this happens run the script `flutter/travis/licenses.sh` in the src directory, update `flutter/travis/licenses_golden/licenses_third_party` by copying `out/license_script_output/licenses_third_party` into it. Include this change in your pull request and go back to step 7.
-9.   Get a code review of the pull request done and merge the pull request
-10.   Wait for the [flutter engine build bot](https://build.chromium.org/p/client.flutter/console) to build your change and go green.
-11.  Once the bot cycles green, go over and update flutter/flutter using the process documented here [roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process). Please pick an engine revision that only has the Dart roll in it. For this you may have to make two commits: first a revision just before the dart roll and next with a revision that has the dart roll in it.
+8.  `git push origin <your_roll_branch_name>`
+9.  Post the pull request, wait for all checks to finish successfully, sometimes checks may fail due to license issues, when this happens run the script `flutter/travis/licenses.sh` in the src directory, update `flutter/travis/licenses_golden/licenses_third_party` by copying `out/license_script_output/licenses_third_party` into it. Include this change in your pull request and go back to step 7.
+10.   Get a code review of the pull request done and merge the pull request
+11.   Wait for the [flutter engine build bot](https://build.chromium.org/p/client.flutter/console) to build your change and go green.
+12.  Once the bot cycles green, go over and update flutter/flutter using the process documented here [roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process). Please pick an engine revision that only has the Dart roll in it. For this you may have to make two commits: first a revision just before the dart roll and next with a revision that has the dart roll in it.
 
 ## Rolling the version of Dart used by the Flutter command line tool 
 
