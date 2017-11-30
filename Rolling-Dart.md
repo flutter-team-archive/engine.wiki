@@ -1,21 +1,26 @@
-1.  Follow [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) to get a flutter/engine checkout.  Make sure it's up to date (`git pull --rebase && gclient sync`) and builds cleanly by following the instructions here [https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#android-cross-compiling-from-mac-or-linux](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#android-cross-compiling-from-mac-or-linux) 
-2.  Follow the instructions here [https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#contributing-code](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#contributing-code) to create a patch for updating the dart revision. Select a target Dart revision, typically use the latest revision from :
-https://github.com/dart-lang/sdk/commits/master. Check https://build.chromium.org/p/client.dart/console that the tests for that revision have all passed(all green).
-3.  Update flutter/engine/DEPS to match:
-https://github.com/flutter/engine/blob/master/DEPS#L26
-As well as all dart dependent DEPS using the values in the corresponding `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `flutter/engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically.
-4.  Invoke gclient sync in the src directory to ensure versions corresponding to the DEPS file are synched up
-5.  Build both debug and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) instructions.
-6.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app
-    * `cd examples/flutter_gallery`
-    * `flutter run --release --local_engine=android_release`
-    * `flutter run --local_engine=android_debug_unopt`
-In the debug version of the test do a hot-reload and hot-restart of the app
+## Rolling the version of Dart used by the engine 
+
+1.  Follow [CONTRIBUTING.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) to get a flutter/engine checkout.  Make sure it's up to date (`git pull --rebase && gclient sync`) and builds cleanly by following the instructions [here](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#android-cross-compiling-from-mac-or-linux).
+2.  Follow the instructions [here](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#contributing-code) to create a patch for updating the dart revision. Select a target Dart revision, typically use the [latest revision](https://github.com/dart-lang/sdk/commits/master). Check that the tests for that revision have all passed (all green) on the [Dart buildbot](https://build.chromium.org/p/client.dart/console).
+3.  Update `dart_revision` in [DEPS](https://github.com/flutter/engine/blob/master/DEPS) to your selected revision. Also update all Dart-dependent DEPS entries using the corresponding values from `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `flutter/engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically.
+4.  Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up
+5.  Build the debug, profile and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#building-all-the-builds-that-matter-on-linux-and-android) instructions.
+6.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app.
+
+```
+cd examples/flutter_gallery`
+flutter run --release --local_engine=android_release`
+flutter run --local_engine=android_debug_unopt
+```
+In the debug version of the test do a hot-reload and hot-restart of the app.
+
 7.  `git push origin <your_roll_branch_name>`
 8.  Post the pull request, wait for all checks to finish successfully, sometimes checks may fail due to license issues, when this happens run the script `flutter/travis/licenses.sh` in the src directory, update `flutter/travis/licenses_golden/licenses_third_party` by copying `out/license_script_output/licenses_third_party` into it. Include this change in your pull request and go back to step 7.
 9.   Get a code review of the pull request done and merge the pull request
-10.   Wait for the flutter engine build bot to cycle your change and it is green, you can monitor this at [https://build.chromium.org/p/client.flutter/console](https://build.chromium.org/p/client.flutter/console)
-11.  Once the bot cycles green go over and update flutter/flutter using the process documented here [roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process). Please pick an engine revision that only has the Dart roll in it, for this you may have to make two commits first a revision just before the dart roll and next with a revision that has the dart roll in it.
+10.   Wait for the [flutter engine build bot](https://build.chromium.org/p/client.flutter/console) to build your change and go green.
+11.  Once the bot cycles green, go over and update flutter/flutter using the process documented here [roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process). Please pick an engine revision that only has the Dart roll in it. For this you may have to make two commits: first a revision just before the dart roll and next with a revision that has the dart roll in it.
 
-Note: This next step is not requesred to be done on every roll of Dart into the engine, it is done to update the version of Dart SDK in flutter/flutter
+## Rolling the version of Dart used by the Flutter command line tool 
+
+Note: This next step is not required to be done on every roll of Dart into the engine, it is done to update the version of Dart SDK in flutter/flutter.
 1.  You can also also update the Dart SDK in flutter/flutter, by updating [`dart-sdk.version`](https://github.com/flutter/flutter/blob/master/bin/internal/dart-sdk.version) to the closest matching Dart SDK stable or dev build. Note that guiding principle for keeping `dart-sdk.version`(used by flutter tools) different from `dart_revision` in `engine/flutter/DEPS`(used by engine and by flutter tools for `--preview-dart-2` kernel generation) is that while there is no choice for engine(it has to stay on the bleeding edge of dart sdk), flutter tools should not be exposed to bleeding edge regressions (in analyzer and such).
