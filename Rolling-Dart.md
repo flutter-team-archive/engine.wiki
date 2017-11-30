@@ -5,13 +5,15 @@
 3.  Update `dart_revision` in [DEPS](https://github.com/flutter/engine/blob/master/DEPS) to your selected revision. Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up.
 4.  Update all Dart-dependent DEPS entries using the corresponding values from `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `flutter/engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically.
 5.  Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up
-6.  Build the debug, profile and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#building-all-the-builds-that-matter-on-linux-and-android) instructions.
+6.  Build the debug, profile and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#building-all-the-builds-that-matter-on-linux-and-android) instructions. Note: you will need to build the host versions of the engine too so that you can test with the --preview-dart-2 option.
 7.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app.
 
 ```
 cd examples/flutter_gallery`
 flutter run --release --local_engine=android_release`
+flutter run --release --preview-dart-2 --local_engine=android_release`
 flutter run --local_engine=android_debug_unopt
+flutter run --preview-dart-2 --local_engine=android_debug_unopt
 ```
 In the debug version of the test do a hot-reload and hot-restart of the app.
 
