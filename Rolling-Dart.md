@@ -9,11 +9,11 @@
 7.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app.
 
 ```
-cd examples/flutter_gallery`
-flutter run --release --local_engine=android_release`
-flutter run --release --preview-dart-2 --local_engine=android_release`
-flutter run --local_engine=android_debug_unopt
-flutter run --preview-dart-2 --local_engine=android_debug_unopt
+cd examples/flutter_gallery
+flutter run --release --local-engine=android_release
+flutter run --release --preview-dart-2 --local-engine=android_release
+flutter run --local-engine=android_debug_unopt
+flutter run --preview-dart-2 --local-engine=android_debug_unopt
 ```
 In the debug version of the test do a hot-reload and hot-restart of the app.
 
