@@ -6,7 +6,7 @@
 3.  Update `dart_revision` in [DEPS](https://github.com/flutter/engine/blob/master/DEPS) to your selected revision. Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up.
 4.  Update all Dart-dependent DEPS entries using the corresponding values from `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `flutter/engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically. (regis 12/08: The update is not automatic for me. I checked out the new dart revision in `~/dart1/sdk` and then, in directory `~/flutter/engine/src/flutter`, executed the command `../tools/dart/create_updated_flutter_deps.py -d ~/dart1/sdk/DEPS -f DEPS`, which prints out the new values to be copied in `DEPS`). Do a local `git commit` of the modified DEPS file before continuing.
 5.  Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up
-6.  Build the debug, profile and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#building-all-the-builds-that-matter-on-linux-and-android) instructions. Note: you will need to build the host versions of the engine too so that you can test with the --preview-dart-2 option. Here are the build commands:
+6.  Build the debug, profile and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#building-all-the-builds-that-matter-on-linux-and-android) instructions. Note: you will need to build the host versions of the engine too so that you can test with the --preview-dart-2 option. Here is a script with the build commands:
 ```
 #!/bin/bash -e
 
@@ -32,7 +32,7 @@ cd out
 find . -mindepth 1 -maxdepth 1 -type d | xargs -n 1 sh -c 'ninja -C $0 || exit 255'
 
 flutter update-packages
-
+```
 7.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app.
 
 ```
