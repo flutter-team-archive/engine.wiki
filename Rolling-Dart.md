@@ -1,6 +1,6 @@
 ## Rolling the version of Dart used by the engine 
 
-0.  Install flutter (e.g. in ~/flutter) and Android Studio (https://flutter.io/setup/#android-setup).
+0.  Install flutter (e.g. in ~/flutter) and Android Studio (e.g. in ~/android-studio, see https://flutter.io/setup/#android-setup).
 1.  Follow [CONTRIBUTING.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) to get a flutter/engine checkout (e.g. in ~/flutter/engine).  Make sure it's up to date (`git pull --rebase && gclient sync`) and builds cleanly by following the instructions [here](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#android-cross-compiling-from-mac-or-linux).
 2.  Follow the instructions [here](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#contributing-code) to create a patch for updating the dart revision. Select a target Dart revision, typically use the [latest revision](https://github.com/dart-lang/sdk/commits/master). Check that the tests for that revision have all passed (all green) on the [Dart buildbot](https://build.chromium.org/p/client.dart/console).
 3.  Update `dart_revision` in [DEPS](https://github.com/flutter/engine/blob/master/DEPS) to your selected revision. Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up.
