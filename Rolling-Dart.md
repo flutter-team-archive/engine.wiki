@@ -4,7 +4,7 @@
 1.  Follow [CONTRIBUTING.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) to get a flutter/engine checkout (e.g. in ~/engine, not under ~/flutter of step 0).  Make sure it's up to date (`git pull --rebase && gclient sync`) and builds cleanly by following the instructions [here](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#android-cross-compiling-from-mac-or-linux). If you run on glinux (rodete), you need to patch the scripts `install-build-deps-android.sh` and `install-build-deps.sh` (see [issue](https://github.com/flutter/flutter/issues/13460)). 
 2.  Follow the instructions [here](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#contributing-code) to create a patch for updating the dart revision. Select a target Dart revision, typically use the [latest revision](https://github.com/dart-lang/sdk/commits/master). Check that the tests for that revision have all passed (all green) on the [Dart buildbot](https://build.chromium.org/p/client.dart/console).
 3.  Update `dart_revision` in [DEPS](https://github.com/flutter/engine/blob/master/DEPS) to your selected revision. Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up.
-4.  Update all Dart-dependent DEPS entries using the corresponding values from `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `flutter/engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically. (regis 12/08: The update is not automatic for me. I checked out the new dart revision in `~/dart1/sdk` and then, in directory `~/flutter/engine/src/flutter`, executed the command `../tools/dart/create_updated_flutter_deps.py -d ~/dart1/sdk/DEPS -f DEPS`, which prints out the new values to be copied in `DEPS`). Do a local `git commit` of the modified DEPS file before continuing.
+4.  Update all Dart-dependent DEPS entries using the corresponding values from `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically. (regis 12/08: The update is not automatic for me. I checked out the new dart revision in `~/dart1/sdk` and then, in directory `~/engine/src/flutter`, executed the command `../tools/dart/create_updated_flutter_deps.py -d ~/dart1/sdk/DEPS -f DEPS`, which prints out the new values to be copied in `DEPS`). Do a local `git commit` of the modified DEPS file before continuing.
 5.  Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up
 6.  Build the debug, profile and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#building-all-the-builds-that-matter-on-linux-and-android) instructions. Note: you will need to build the host versions of the engine too so that you can test with the --preview-dart-2 option. Here is a script with the build commands:
 ```
@@ -12,11 +12,7 @@
 
 set -ex
 
-cd ~/flutter/engine/src/flutter
-git fetch upstream
-git rebase upstream/master
-gclient sync
-cd ..
+cd ~/engine/src
 
 flutter/tools/gn --unoptimized --runtime-mode=debug
 flutter/tools/gn --runtime-mode=profile
