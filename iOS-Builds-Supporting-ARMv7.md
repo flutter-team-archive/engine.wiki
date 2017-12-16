@@ -3,9 +3,11 @@
 * Currently, there are no instructions to prepare fat Mach binaries containing `aarch64` variants.
 
 ## Build the engine with ARMv7 support
-* Setup the engine using the [contributing guide](https://github.com/flutter/engine/blob/005212683c9cdc1c580b83aec70f25b4aba9872b/CONTRIBUTING.md).
+* Ensure that Xcode 9 or later is installed.
+* Set up the engine using the [contributing guide].(https://github.com/flutter/engine/blob/005212683c9cdc1c580b83aec70f25b4aba9872b/CONTRIBUTING.md).
 * Configure GN: `./flutter/tools/gn --ios --runtime-mode profile  --unopt --ios-cpu=arm`
 * Build: `ninja -C out/ios_profile_unopt_arm`
+
 ## Build, Package & Run the ARMv7 Variant of the Dart Application
 * Connect your `armv7` device (or an `aarch64` device on < iOS 11).
   * iOS 11 will refuse to launch these builds.
