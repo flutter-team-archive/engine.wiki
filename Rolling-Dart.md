@@ -1,3 +1,20 @@
+## What am I even doing here?
+
+Flutter is a series of connected projects. Within each project there's a DEPS file which determines which version of the other projects the project currently works with.
+
+The three relevant projects for this document are:
+
+* Flutter.  This is the top half of the Flutter project: [flutter/flutter on GitHub](https://github.com/flutter/flutter)
+* Engine.  This is the Flutter Engine, the lower half of the Flutter project : [flutter/engine on GitHub](https://github.com/flutter/engine)
+* Dart SDK.  This is the language used for big parts of Flutter : [dart-lang/sdk on GitHub](https://github.com/dart-lang/sdk)
+
+Your mission is to update the version of Dart that the Engine uses, and then update the version of the Engine that Flutter uses, so that Flutter gets the latest Dart.
+
+Plot twist: The Flutter repo does not use a DEPS file and gclient for its dependencies.  Instead, most dependencies are handled by [pub](https://pub.dartlang.org/) but the Flutter Engine version is in 
+`flutter/bin/internal/engine.version`.
+
+Plot twist 2: The Flutter repo has a version of the Dart SDK that is distinct from the one it gets through the Flutter Engine, and is controlled by the `flutter/bin/internal/dart-sdk.version` file.
+
 ## Rolling the version of Dart used by the engine 
 
 0.  If not already installed, setup flutter (e.g. in `~/flutter`) and Android Studio (e.g. in `~/android-studio`, see [here](https://flutter.io/setup/#android-setup), but clone master branch, not alpha as in the instructions).
