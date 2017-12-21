@@ -24,7 +24,8 @@ To run a benchmark, follow the description for [local runs of the device lab](ht
 
 For example:
 ```dart
-  final List<String> args = <String>['--local-engine', 'android_profile', command]..addAll(options);
+  final List<String> args = <String>['--local-engine', 'android_profile', command]
+    ..addAll(options);
 ```
 
 The benchmarks can be seen [on the cocoon dashboard](https://flutter-dashboard.appspot.com/benchmarks.html) (unfortunately this requires Google authentication, sorry).
