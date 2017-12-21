@@ -29,17 +29,17 @@ Plot twist 2: The Flutter repo has a partial version of the Dart SDK that is dis
 set -ex
 
 cd ~/engine/src
-flutter/tools/gn --unoptimized --runtime-mode=debug
-flutter/tools/gn --runtime-mode=profile
-flutter/tools/gn --runtime-mode=release
-flutter/tools/gn --android --unoptimized --runtime-mode=debug
-flutter/tools/gn --android --unoptimized --runtime-mode=profile
-flutter/tools/gn --android --unoptimized --runtime-mode=release
-flutter/tools/gn --android --runtime-mode=debug
-flutter/tools/gn --android --runtime-mode=profile
-flutter/tools/gn --android --runtime-mode=release
+flutter/tools/gn --goma --unoptimized --runtime-mode=debug
+flutter/tools/gn --goma --runtime-mode=profile
+flutter/tools/gn --goma --runtime-mode=release
+flutter/tools/gn --goma --android --unoptimized --runtime-mode=debug
+flutter/tools/gn --goma --android --unoptimized --runtime-mode=profile
+flutter/tools/gn --goma --android --unoptimized --runtime-mode=release
+flutter/tools/gn --goma --android --runtime-mode=debug
+flutter/tools/gn --goma --android --runtime-mode=profile
+flutter/tools/gn --goma --android --runtime-mode=release
 cd out
-find . -mindepth 1 -maxdepth 1 -type d | xargs -n 1 sh -c 'ninja -C $0 || exit 255'
+find . -mindepth 1 -maxdepth 1 -type d | xargs -n 1 sh -c 'ninja -C $0 -j1000 || exit 255'
 ```
 7.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app.
 
