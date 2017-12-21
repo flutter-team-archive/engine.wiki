@@ -12,3 +12,14 @@ Skia must be rolled in the Flutter as well as Fuchsia build roots. So make sure 
 1. Make sure a sample build works. I usually try **netruncmd : "@ bootstrap launch flutter_gallery"**.
 1. Submit patches in all affected Fuchsia repositories and land the same.
 1. After landing, perform **jiri update** and check that dependencies were updated.
+
+Debugging a regression
+----------------------
+
+If a performance regression is detected by the benchmarks after an [engine roll](https://github.com/flutter/engine/wiki/Release-process) that contains a Skia roll, you can try to bisect the engine and skia commits to find the problem.
+
+You will need a [Flutter engine repository](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) and a [Flutter framework repository](https://github.com/flutter/flutter/blob/master/CONTRIBUTING.md). The benchmarks are in the framework repository.
+
+To run a benchmark, follow the description for [local runs of the device lab](https://github.com/flutter/flutter/blob/master/dev/devicelab/README.md), passing the `--local-engine` argument as described in the [engine documentation](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general).
+
+The benchmarks can be seen [on the cocoon dashboard](https://flutter-dashboard.appspot.com/benchmarks.html) (unfortunately this requires Google authentication, sorry).
