@@ -20,6 +20,11 @@ If a performance regression is detected by the benchmarks after an [engine roll]
 
 You will need a [Flutter engine repository](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) and a [Flutter framework repository](https://github.com/flutter/flutter/blob/master/CONTRIBUTING.md). The benchmarks are in the framework repository.
 
-To run a benchmark, follow the description for [local runs of the device lab](https://github.com/flutter/flutter/blob/master/dev/devicelab/README.md), passing the `--local-engine` argument as described in the [engine documentation](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general).
+To run a benchmark, follow the description for [local runs of the device lab](https://github.com/flutter/flutter/blob/master/dev/devicelab/README.md). For now, you will need to patch the `flutter()` function in [dev/devicelab/lib/framework/utils.dart](https://github.com/flutter/flutter/blob/master/dev/devicelab/lib/framework/utils.dart) to add the `--local-engine` flag to the flutter command line, as described in the [engine documentation](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general).
+
+For example:
+```dart
+  final List<String> args = <String>['--local-engine', 'android_profile', command]..addAll(options);
+```
 
 The benchmarks can be seen [on the cocoon dashboard](https://flutter-dashboard.appspot.com/benchmarks.html) (unfortunately this requires Google authentication, sorry).
