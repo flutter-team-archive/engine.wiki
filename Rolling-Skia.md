@@ -1,3 +1,21 @@
+Selecting a build
+-----------------
+
+Open [the Skia status page](https://status.skia.org/repo/skia?commit_label=author&filter=interesting).
+
+* Make sure the tree is open (look at the Status bar at the top).
+
+* Make sure all the rolls are green in the AutoRollers box on the left.
+
+* Choose the oldest good roll among all the rollers by looking at the labels next to each commit in the list.
+
+* If you're not sure, contact the build sheriff mentioned in the Rotations section at the bottom left.
+
+![](http://junkyard.damowmow.com/588)
+
+Rolling Skia
+------------
+
 Skia must be rolled in the Flutter as well as Fuchsia build roots. So make sure you follow all directions to setup development for both the [Flutter Engine](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) and [Fuchsia](https://fuchsia.googlesource.com/docs/+/master/getting_started.md).
 
 1. Update the Skia dependency in **flutter/DEPS**.
