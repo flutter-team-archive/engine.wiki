@@ -60,5 +60,4 @@ In the debug version of the test do a hot-reload and hot-restart of the app.
 
 ## Rolling the version of Dart used by the Flutter command line tool 
 
-Note: This next step is not required to be done on every roll of Dart into the engine, it is done to update the version of Dart SDK in flutter/flutter.
-1.  You can also also update the Dart SDK in flutter/flutter, by updating [`dart-sdk.version`](https://github.com/flutter/flutter/blob/master/bin/internal/dart-sdk.version) to the closest matching Dart SDK stable or dev build. Note that guiding principle for keeping `dart-sdk.version`(used by flutter tools) different from `dart_revision` in `engine/flutter/DEPS`(used by engine and by flutter tools for `--preview-dart-2` kernel generation) is that while there is no choice for engine(it has to stay on the bleeding edge of dart sdk), flutter tools should not be exposed to bleeding edge regressions (in analyzer and such).
+Note: Flutter command line tools now use the same version of Dart that exists in the engine, this step of rolling the version of Dart is obsolete.
