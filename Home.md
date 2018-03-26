@@ -21,7 +21,7 @@ The shells implement platform-specific code such as communicating with IMEs (on-
 
 The Dart VM implements the normal Dart core libraries, plus an additional library called `dart:ui` to provide low-level access to Skia features and the shell. The shells can also communicate directly to Dart code via [Platform Channels](https://flutter.io/platform-channels/) which bypass the engine.
 
-Flutter has several threads; the shell code runs on the system's "main UI thread", the Dart library runs the Dart application code in a second thread, and Skia runs on a third thread (the "GPU" thread, because it talks to the GPU). We also execute I/O and image decoding on separate threads.
+Flutter has several threads; see [[threading in the Flutter Engine]] for details.
 
 ### Text rendering
 
