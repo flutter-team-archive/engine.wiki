@@ -12,8 +12,6 @@ Your mission is to update the version of the Dart SDK that the Engine uses, and 
 
 Plot twist: The Flutter repo does not use a `DEPS` file and `gclient` for its dependencies.  Instead, the Flutter Engine version is in `flutter/bin/internal/engine.version`.
 
-Plot twist 2: The Flutter repo has a partial version of the Dart SDK that is distinct from the one it gets through the Flutter Engine, and is controlled by the `flutter/bin/internal/dart-sdk.version` file.
-
 ## Rolling the version of Dart used by the engine 
 
 0.  If not already installed, setup flutter (e.g. in `~/flutter`) and Android Studio (e.g. in `~/android-studio`, see [here](https://flutter.io/setup/#android-setup), but clone master branch, not alpha as in the instructions).
