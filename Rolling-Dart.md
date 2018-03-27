@@ -44,11 +44,17 @@ find . -mindepth 1 -maxdepth 1 -type d | xargs -n 1 sh -c 'ninja -C $0 -j1000 ||
 7.  Test the engine version you just built against the top of tree flutter/flutter version using the [--local-engine option ](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#general) against the flutter gallery app.
 
 ```
-cd examples/flutter_gallery
+cd $FH/examples/flutter_gallery
 flutter run --release --local-engine=android_release
 flutter run --release --no-preview-dart-2 --local-engine=android_release
+flutter test --local-engine=host_release 
 flutter run --local-engine=android_debug_unopt
 flutter run --no-preview-dart-2 --local-engine=android_debug_unopt
+flutter test --local-engine=host_debug 
+
+cd $FH/packages/flutter
+flutter test --local-engine=host_debug
+flutter test --local-engine=host_release
 ```
 In the debug version of the test do a hot-reload and hot-restart of the app.
 
