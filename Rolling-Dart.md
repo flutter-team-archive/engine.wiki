@@ -46,9 +46,9 @@ find . -mindepth 1 -maxdepth 1 -type d | xargs -n 1 sh -c 'ninja -C $0 -j1000 ||
 ```
 cd examples/flutter_gallery
 flutter run --release --local-engine=android_release
-flutter run --release --preview-dart-2 --local-engine=android_release
+flutter run --release --no-preview-dart-2 --local-engine=android_release
 flutter run --local-engine=android_debug_unopt
-flutter run --preview-dart-2 --local-engine=android_debug_unopt
+flutter run --no-preview-dart-2 --local-engine=android_debug_unopt
 ```
 In the debug version of the test do a hot-reload and hot-restart of the app.
 
