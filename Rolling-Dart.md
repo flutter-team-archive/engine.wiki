@@ -55,7 +55,6 @@ In the debug version of flutter, run flutter_gallery and do a hot-reload and hot
 ```
 cd $FH/packages/flutter
 flutter test --local-engine=host_debug
-flutter test --local-engine=host_release
 ```
 
 8.  Make sure your path contains `engine/src/third_party/dart/tools/sdks/linux/dart-sdk/bin`, run the script `flutter/travis/licenses.sh` in the src directory, update `flutter/travis/licenses_golden/licenses_third_party` by copying `out/license_script_output/licenses_third_party` into it. Include this change in your pull request.
