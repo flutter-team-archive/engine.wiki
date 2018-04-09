@@ -45,7 +45,6 @@ find . -mindepth 1 -maxdepth 1 -type d | xargs -n 1 sh -c 'ninja -C $0 -j1000 ||
 cd $FH/examples/flutter_gallery
 flutter run --release --local-engine=android_release
 flutter run --release --no-preview-dart-2 --local-engine=android_release
-flutter test --local-engine=host_release 
 flutter run --local-engine=android_debug_unopt
 flutter run --no-preview-dart-2 --local-engine=android_debug_unopt
 flutter test --local-engine=host_debug 
