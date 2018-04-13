@@ -1,5 +1,7 @@
 # Welcome to the Flutter engine wiki!
 
+Flutter combines [a Dart framework](https://github.com/flutter/flutter) with a rendering engine. This repository is where we develop Flutter's engine.
+
  - For information about using Flutter to build apps, please see
    the [getting started guide](http://flutter.io/getting-started/).
 
@@ -13,7 +15,7 @@ The links to the right list pages with information about the Engine and our engi
 
 ## Architecture notes
 
-Flutter combines [a Dart framework](https://github.com/flutter/flutter) with a rendering engine. This repository is where we develop Flutter's engine.
+The Flutter Engine is a portable runtime for high-quality mobile applications. It implements Flutter's core libraries, including animation and graphics, file and network I/O, accessibility support, plugin architecture, and a Dart runtime and toolchain for developing, compiling, and running Flutter applications.
 
 Flutter's engine takes core technologies, Skia, a 2D graphics rendering library, and Dart, a VM for a garbage-collected object-oriented language, and hosts them in a shell. Different platforms have different shells, for example we have shells for [Android](https://github.com/flutter/engine/tree/master/shell/platform/android) and [iOS](https://github.com/flutter/engine/tree/master/shell/platform/darwin). We also have an [embedder API](https://github.com/flutter/engine/tree/master/shell/platform/embedder) which allows Flutter's engine to be used as a library.
 
