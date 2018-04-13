@@ -30,3 +30,8 @@ Our text rendering stack is as follows:
 - A minikin derivative we call libtxt (font selection, bidi, line breaking).
 - HarfBuzz (glyph selection, shaping).
 - Skia (rendering/GPU back-end), which uses FreeType for font rendering on Android and Fuchsia, and CoreGraphics for font rendering on iOS.
+
+### Architecture Diagram
+
+![Flutter Architecture Diagram](https://raw.githubusercontent.com/flutter/engine/master/docs/flutter_overview.svg?sanitize=true)
+
