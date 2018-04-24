@@ -3,4 +3,12 @@
  3. Land your change.
  4. Watch the [build status dashboard](https://flutter-dashboard.appspot.com/build.html) to make sure no tests fail. The entire row for your commit should go green. If anything goes red, revert your commit, then work with the people who contributed to the engine repo since the last engine roll to find out why.
 
-It's good practice to describe the changes since the last roll in your commit message.
+It's good practice to describe the changes since the last roll in your commit message, for example using this little Bash function:
+
+```bash
+flutter_engine_roll_desc() {
+  git rev-list $1..$2 --pretty=oneline|\
+      sed -E 's:^([0-9a-f]{7})[^ ]+ (.*)$:flutter/engine@\1 \2:'|\
+      sed -E 's: \(#[0-9]+\)$::'
+}
+```
