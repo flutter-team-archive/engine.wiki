@@ -58,6 +58,7 @@ flutter test --local-engine=host_debug
 ```
 
 8.  Make sure your path contains `engine/src/third_party/dart/tools/sdks/linux/dart-sdk/bin`, run the script `flutter/travis/licenses.sh` in the src directory, update `flutter/travis/licenses_golden/licenses_third_party` by copying `out/license_script_output/licenses_third_party` into it. Include this change in your pull request.
+8. It is useful to include the output of `git log --oneline <old revision>..<new revision>` (executed in the Dart SDK repository) in the commit message.
 9.  `git push origin <your_roll_branch_name>`
 10.   Get a code review of the pull request done, check to make sure the [flutter engine build bot](https://build.chromium.org/p/client.flutter/console) is green and merge the pull request
 11.   Wait for the [flutter engine build bot](https://build.chromium.org/p/client.flutter/console) to build your change and go green.
