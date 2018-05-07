@@ -11,9 +11,12 @@ First, reset the build architecture to the default value (universal binary):
 1. Select the *Build Settings* tab.
 1. Select the *Architectures* setting and press the backspace key to reset to the default value. It should now read `Standard architectures - $(ARCHS_STANDARD)`.
 
+![Update Architectures setting](https://snag.gy/kYDXPJ.jpg)
+
 Second, eliminate the restriction to only run on arm64 devices in the two plists in your project:
 1. In the project navigator sidebar, select and expand the *Runner* project.
 1. In the `Flutter` folder, select `AppFrameworkInfo.plist`.
 1. Expand the *Required device capabilities* key. Eliminate the item with the value `arm64`. If there are no more items under the *Required device capabilities* key, delete the key.
 1. In the `Runner` folder, select `Info.plist`.
 1. Expand the *Required device capabilities* key. Eliminate the item with the value `arm64`. If there are no more items under the *Required device capabilities* key, delete the key.
+![Update plist settings](https://snag.gy/AI58xV.jpg)
