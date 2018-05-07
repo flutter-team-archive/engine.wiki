@@ -1,25 +1,19 @@
-## Caveats
-* This workflow is only meant to test the viability the `armv7` AOT backend on iOS.
-* Currently, there are no instructions to prepare fat Mach binaries containing `aarch64` variants.
+As of [flutter/flutter@de332ec](https://github.com/flutter/flutter/commit/de332ec78292c2d79fdb76034328f902c9087ee9), `flutter create` creates projects that generate universal (armv7, arm64) iOS binaries by default.
 
-## Build the engine with ARMv7 support
-* Ensure that Xcode 9 or later is installed.
-* Set up the engine using the [contributing guide].(https://github.com/flutter/engine/blob/005212683c9cdc1c580b83aec70f25b4aba9872b/CONTRIBUTING.md).
-* Configure GN: `./flutter/tools/gn --ios --runtime-mode profile  --unopt --ios-cpu=arm`
-* Build: `ninja -C out/ios_profile_unopt_arm`
+## Updating an existing project
 
-## Build, Package & Run the ARMv7 Variant of the Dart Application
-* Connect your `armv7` device (or an `aarch64` device on < iOS 11).
-  * iOS 11 will refuse to launch these builds.
-* Ensure that the `FLUTTER_ENGINE` environment variable is set to the path to the `src` directory of your engine checkout.
-* Run the application using the locally built engine: `flutter --local-engine ios_profile_unopt_arm run --profile`
-* The command line invocation will fail because the Xcode project is configured to look for `aarch64` binaries.
-* Launch the `Runner.xcworkspace` file in the `ios` directory.
-* Set `TARGETS - Runner - Build Settings - Architecture` to armv7 as shown.
-![TARGETS - Runner - Build Settings - Architecture](https://monosnap.com/file/pNMCf0eSRYk366btUY4yNFDMZmo51U.png)
-* Repeat the same steps for all targets in the Pods workspace as shown.
-![Pods](https://monosnap.com/file/NLyWioxtXHefzcvUe5rwEMNBhsGJDu.png)
-* Remove the Thin Binary build phase from the Runner workspace as shown below. Our assets are already thin.
-![Thin Binary](https://monosnap.com/file/5ZfHeRt6LfTE9zkvJIve2zwZGUQWAs.png)
-* Apply [this patch](https://gist.github.com/chinmaygarde/b5d0455ce497e9c0086fa8f0bc39a3ed) to the Flutter repository to ensure that the correct architecture application binary is prepared. (Also replace arm64 to armv7 in packages/flutter_tools/lib/src/ios/mac.dart)
-* Hit Play in Xcode and wait for Xcode to launch the application on the device.
+To update an existing arm64-only project to generate universal binaries for iOS, take the following steps.
+
+First, reset the build architecture to the default value (universal binary):
+1. Open your project's `ios/Runner.xcodeworkspace`.
+1. In the project navigator sidebar, select the *Runner* project.
+1. In the sidebar in the main view, select the *Runner* target.
+1. Select the *Build Settings* tab.
+1. Select the *Architectures* setting and press the backspace key to reset to the default value. It should now read `Standard architectures - $(ARCHS STANDARD)`.
+
+Second, eliminate the restriction to only run on arm64 devices in the two plists in your project:
+1. In the project navigator sidebar, select and expand the *Runner* project.
+1. In the `Flutter` folder, select `AppFrameworkInfo.plist`.
+1. Expand the *Required device capabilities* key. Eliminate the item with the value `arm64`. If there are no more items under the *Required device capabilities* key, delete the key.
+1. In the `Runner` folder, select `Info.plist`.
+1. Expand the *Required device capabilities* key. Eliminate the item with the value `arm64`. If there are no more items under the *Required device capabilities* key, delete the key.
