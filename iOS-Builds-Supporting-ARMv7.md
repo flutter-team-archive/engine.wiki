@@ -9,7 +9,7 @@ First, reset the build architecture to the default value (universal binary):
 1. In the project navigator sidebar, select the *Runner* project.
 1. In the sidebar in the main view, select the *Runner* target.
 1. Select the *Build Settings* tab.
-1. Select the *Architectures* setting and press the backspace key to reset to the default value. It should now read `Standard architectures - $(ARCHS STANDARD)`.
+1. Select the *Architectures* setting and press the backspace key to reset to the default value. It should now read `Standard architectures - $(ARCHS_STANDARD)`.
 
 Second, eliminate the restriction to only run on arm64 devices in the two plists in your project:
 1. In the project navigator sidebar, select and expand the *Runner* project.
