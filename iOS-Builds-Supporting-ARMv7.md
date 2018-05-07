@@ -20,3 +20,13 @@ Second, eliminate the restriction to only run on arm64 devices in the two plists
 1. In the `Runner` folder, select `Info.plist`.
 1. Expand the *Required device capabilities* key. Eliminate the item with the value `arm64`. If there are no more items under the *Required device capabilities* key, delete the key.
 ![Update plist settings](https://snag.gy/AI58xV.jpg)
+
+Finally build and run your project on an armv7 device:
+```
+flutter run -d My32BitDevice --release
+```
+
+If you experience any CocoaPods-related errors, it may be helpful to run `pod install` in the `ios` directory of your project:
+```
+cd ios; pod install; cd ..
+```
