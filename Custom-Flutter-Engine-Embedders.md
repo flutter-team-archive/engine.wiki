@@ -8,6 +8,8 @@ The Flutter Engine is window toolkit agnostic. If you want to build Flutter embe
   * The Linux buildbot uploads the artifacts to a known location. Access it here [`https://storage.cloud.google.com/flutter_infra/flutter/FLUTTER_ENGINE/linux-x64/linux-x64-embedder`](https://storage.cloud.google.com/flutter_infra/flutter/e32e3903282f383fbf21d6323df552f185d1c4bc/linux-x64/linux-x64-embedder)
     * Replace `FLUTTER_ENGINE` with the SHA of the Flutter engine you wish to use.
     * The binary is not stripped and contains debug information. Embedders are advised to strip the binary before deployment.
+  * The Windows buildbot uploads the artifacts to a known location. Access it here [`https://storage.cloud.google.com/flutter_infra/flutter/FLUTTER_ENGINE/windows-x64/windows-x64-embedder.zip`](https://storage.cloud.google.com/flutter_infra/flutter/080fbcb1759e5916f0d6cdcdfd945c053320e6b3/windows-x64/windows-x64-embedder.zip)
+    * Replace `FLUTTER_ENGINE` with the SHA of the Flutter engine you wish to use.
   * You can also obtain that SHA from the [`engine.version`](https://github.com/flutter/flutter/blob/master/bin/internal/engine.version) file in your Flutter framework checkout. This allows you to exactly match the engine version with the Flutter framework version.
 * The Flutter engine API has no platform specific dependencies, has a stable ABI and is available in its entirety in a [single C header file available here](https://github.com/flutter/engine/blob/4733e3373789894aa4f593137c6d440891d492a2/shell/platform/embedder/embedder.h).
 * To use as a guide, you may use [this example embedder that uses GLFW](https://gist.github.com/chinmaygarde/8abf44921f7d87f6da7bf026267c4792) for window management and rendering.
