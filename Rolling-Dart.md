@@ -21,7 +21,7 @@ Plot twist: The Flutter repo does not use a `DEPS` file and `gclient` for its de
 4.  Update `dart_revision` in [DEPS](https://github.com/flutter/engine/blob/master/DEPS) to your selected revision. Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up.
 5.  Update all Dart-dependent DEPS entries using the corresponding values from `dart/sdk/DEPS` file, you can read its contents using this link pattern: `https://github.com/dart-lang/sdk/blob/$DART_REVISION/DEPS`. You can also use `engine/src/tools/dart/create_updated_flutter_deps.py` to retrieve list of up-to-date dart dependencies, which does lookup described above automatically. The output (except for the line 'dart_git': '???') needs to be copied manually into DEPS. If the list of library source files or patch files is modified, update the file [libraries.yaml](https://github.com/flutter/engine/blob/master/lib/snapshot/libraries.yaml) and regenerate the corresponding json file.
 6.  Invoke `gclient sync` in the src directory to ensure versions corresponding to the DEPS file are synched up
-7.  Build the debug, profile, and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#building-all-the-builds-that-matter-on-linux-and-android) instructions. Note: you will need to build the host versions of the engine too so that you can test with the --preview-dart-2 option. Here is a script with the build commands:
+7.  Build the debug, profile, and release versions of the engine, following the normal [Contributing.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#building-all-the-builds-that-matter-on-linux-and-android) instructions. Note: you will need to build the host versions of the engine too. Here is a script with the build commands:
 ```
 #!/bin/bash -e
 
@@ -45,9 +45,7 @@ find . -mindepth 1 -maxdepth 1 -type d | xargs -n 1 sh -c 'ninja -C $0 -j1000 ||
 ```
 cd $FH/examples/flutter_gallery
 flutter run --release --local-engine=android_release
-flutter run --release --no-preview-dart-2 --local-engine=android_release
 flutter run --local-engine=android_debug_unopt
-flutter run --no-preview-dart-2 --local-engine=android_debug_unopt
 flutter test --local-engine=host_debug 
 
 ```
