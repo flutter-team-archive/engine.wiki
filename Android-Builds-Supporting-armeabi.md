@@ -2,7 +2,7 @@ Now in official flutter repo, when you build the engine for android, the "--andr
     
 ## How to compile an libflutter.so for armeabi?
 
-### Fetch proper engine code and ensure that "gclient sync" runs successfully
+### Fetch correct engine code and ensure that "gclient sync" runs successfully
 Visit [CONTIBUTING.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) for more
 
 ### Edit engine-repo-path/src/build/config/arm.gni
