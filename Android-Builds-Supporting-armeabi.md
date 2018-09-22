@@ -27,8 +27,13 @@ This modification will avoid a "non-ASM statement in naked function is not suppo
 
 ![non-ASM statement in naked function is not supported Error](https://user-images.githubusercontent.com/817851/45918232-78835b80-beb6-11e8-9a50-035761979af1.png)
 
-This modification might be a bug (visit [](https://stackoverflow.com/questions/47316611/clang-error-non-asm-statement-in-naked-function-is-not-supported) and [](https://gcc.gnu.org/onlinedocs/gcc/ARM-Function-Attributes.html#ARM-Function-Attributes) for more information). 
-So this wiki will update when this logic can work as expected.
+This modification might be a bug.Visit 
+
+[clang-error](https://stackoverflow.com/questions/47316611/clang-error-non-asm-statement-in-naked-function-is-not-supported)
+
+[ARM-Function-Attributes](https://gcc.gnu.org/onlinedocs/gcc/ARM-Function-Attributes.html#ARM-Function-Attributes) 
+
+for more.So this wiki will update when this logic can work as expected.
 
 ### Comment out the neon sources for armeabi
 ![Remove neon related code](https://user-images.githubusercontent.com/817851/45918566-7079ea80-bebb-11e8-9bc5-265402608082.png)
