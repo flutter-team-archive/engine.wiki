@@ -33,7 +33,10 @@ This modification might be a bug.Visit
 
 [ARM-Function-Attributes](https://gcc.gnu.org/onlinedocs/gcc/ARM-Function-Attributes.html#ARM-Function-Attributes) 
 
-for more.So this wiki will update when this logic can work as expected.
+for more.
+Track this issue:
+[non-ASM statement in naked function is not supported when building for armeabi](https://github.com/flutter/flutter/issues/22172)
+and this part of the wiki may update as a result of this issue's update.
 
 ### Comment out the neon sources for armeabi
 ![Remove neon related code](https://user-images.githubusercontent.com/817851/45918566-7079ea80-bebb-11e8-9bc5-265402608082.png)
