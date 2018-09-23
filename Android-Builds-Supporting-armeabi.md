@@ -20,23 +20,11 @@ This modification will solve the undefined symbol error as below:
 ![Link error when atomic library not linked](https://user-images.githubusercontent.com/817851/45918144-ff373900-beb4-11e8-96e2-68c08e54af8c.png)
 
 ### Edit engine-repo-path/src/third_party/dart/runtime/vm/signal_handler.h
-
-![Edit signal_handler.h](https://user-images.githubusercontent.com/817851/45918208-0874d580-beb6-11e8-8caa-97b11ca08fb6.png)
-
-This modification will avoid a "non-ASM statement in naked function is not supported" problem 
-
-![non-ASM statement in naked function is not supported Error](https://user-images.githubusercontent.com/817851/45918232-78835b80-beb6-11e8-9a50-035761979af1.png)
-
-This modification might be a bug.Visit 
-
-[clang-error](https://stackoverflow.com/questions/47316611/clang-error-non-asm-statement-in-naked-function-is-not-supported)
-
-[ARM-Function-Attributes](https://gcc.gnu.org/onlinedocs/gcc/ARM-Function-Attributes.html#ARM-Function-Attributes) 
-
-for more.
-Track this issue:
+Check this issue:
 [non-ASM statement in naked function is not supported when building for armeabi](https://github.com/flutter/flutter/issues/22172)
-and this part of the wiki may update as a result of the issue's update.
+
+and apply the patch at:
+[non-ASM statement patch](https://dart-review.googlesource.com/c/sdk/+/76021/3/runtime/vm/signal_handler.h) for more.
 
 ### Comment out the neon sources for armeabi
 ![Remove neon related code](https://user-images.githubusercontent.com/817851/45918566-7079ea80-bebb-11e8-9bc5-265402608082.png)
