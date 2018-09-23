@@ -11,7 +11,7 @@ As mentioned above, in MacOSX10.14.sdk(built-in in Xcode10), libraries like Core
 
 ## How to solve this problem?
 
-Download MacOS10.13.sdk.tar.xz(built-in in Xcode9.x) from [MacOS SDK Link](https://github.com/phracker/MacOSX-SDKs/releases)
+You'll need to get the MacOS 10.13 SDK from Xcode 9.x, which can be obtained from [Apple](https://developer.apple.com/download/more/).  You can extract the SDK components from the .xip file.
 
 Uncompress the sdk into /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs and name the sdk to "MacOSX10.13.sdk" as below:
 
