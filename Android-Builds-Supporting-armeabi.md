@@ -7,9 +7,9 @@ Visit [CONTIBUTING.md](https://github.com/flutter/engine/blob/master/CONTRIBUTIN
 
 ### Edit engine-repo-path/src/build/config/arm.gni
 
-![Edit arm.gni](https://user-images.githubusercontent.com/817851/45918097-48d35400-beb4-11e8-8664-9a7953b4fdb0.png)
+![Edit arm.gni](https://user-images.githubusercontent.com/817851/46179898-1c726a00-c2f0-11e8-9d32-9e9622cfc1cf.png)
 
-This will result in an armeabi build configuration when specified arm
+This will result in an armeabi build configuration when specified arm for android
 
 ### Edit engine-repo-path/src/build/config/compiler/BUILD.gn
 
@@ -27,8 +27,11 @@ and apply the patch at:
 [non-ASM statement patch](https://dart-review.googlesource.com/c/sdk/+/76021/3/runtime/vm/signal_handler.h) for more.
 
 ### Edit engine-repo-path/src/third_party/skia/BUILD.gn
-![Remove neon related code](https://user-images.githubusercontent.com/817851/45918566-7079ea80-bebb-11e8-9bc5-265402608082.png)
+![Remove neon related code](https://user-images.githubusercontent.com/817851/46179988-72471200-c2f0-11e8-85eb-ff9eafeb7930.png)
 Visit [NEON support works with the armeabi-v7a and arm64-v8a](https://developer.android.com/ndk/guides/cpu-arm-neon) for more.
+
+### Edit engine-repo-path/src/third_party/skia/gn/BUILDCONFIG.gn
+![armeabi instead of armeabi-v7a](https://user-images.githubusercontent.com/817851/46180048-b3d7bd00-c2f0-11e8-94a6-4861f8a3c3ee.png)
   
 ### Edit engine-repo-path/src/third_party/android_tools/ndk
 
