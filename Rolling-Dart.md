@@ -28,12 +28,9 @@ Plot twist: The Flutter repo does not use a `DEPS` file and `gclient` for its de
 set -ex
 
 cd ~/engine/src
-flutter/tools/gn --goma --unoptimized --runtime-mode=debug
+flutter/tools/gn --goma --runtime-mode=debug
 flutter/tools/gn --goma --runtime-mode=profile
 flutter/tools/gn --goma --runtime-mode=release
-flutter/tools/gn --goma --android --unoptimized --runtime-mode=debug
-flutter/tools/gn --goma --android --unoptimized --runtime-mode=profile
-flutter/tools/gn --goma --android --unoptimized --runtime-mode=release
 flutter/tools/gn --goma --android --runtime-mode=debug
 flutter/tools/gn --goma --android --runtime-mode=profile
 flutter/tools/gn --goma --android --runtime-mode=release
@@ -63,3 +60,4 @@ flutter test --local-engine=host_debug
 13.   Wait for the [flutter engine build bot](https://build.chromium.org/p/client.flutter/console) to build your change and go green.
 14.  Re-enable the [Skia-Flutter Auto-Roller](https://skia-flutter-roll.skia.org/#) if it was disabled as part of the SDK roll.
 15.  Once the bot cycles green, go over and update flutter/flutter using the process documented here [roll flutter/flutter's engine revision](https://github.com/flutter/engine/wiki/Release-process). **Please pick an engine revision that only has the Dart roll in it. For this you may have to make two commits: first a revision just before the dart roll and next with a revision that has the dart roll in it**. After merging the PR to update flutter's engine version monitor the flutter [build bots](https://flutter-dashboard.appspot.com/build.html), If there is a failure, revert your flutter/flutter PR and also revert the dart roll in flutter/engine, debug the problem and fix it or file a P0 issue against Dart. Please monitor the [flutter benchmarks dashboard](https://flutter-dashboard.appspot.com/benchmarks.html) and if any regressions are noticed please file P0 issues for all regressions. The next roll is blocked until these issues/regressions are fixed. 
+16. When you are done please update the spread sheet at [http://go/dart-flutter-rolls](http://go/dart-flutter-rolls) with the github hash of the Dart revision that was rolled into the flutter engine. This hash will be used for rolling Dart into google3 and would be picked as a potential candidate for a dev release. Also make sure you send an email to the next person on the list and make sure the person acknowledges picking up the roll baton. 
