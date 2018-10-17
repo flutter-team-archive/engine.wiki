@@ -12,7 +12,38 @@ Your mission is to update the version of the Dart SDK that the Engine uses, and 
 
 Plot twist: The Flutter repo does not use a `DEPS` file and `gclient` for its dependencies.  Instead, the Flutter Engine version is in `flutter/bin/internal/engine.version`.
 
-## Rolling the version of Dart used by the engine 
+## Using dart_roll_helper.py to roll the version of Dart used by the engine
+The `dart_roll_helper.py` script automates a large number of the Dart SDK roll steps, including:
+   - Updating the Dart revision in DEPS
+   - Updating the Dart dependencies in DEPS
+   - Syncing dependencies with `gclient sync`
+   - Generating GN files for relevant engine configurations
+   - Building relevant engine configurations
+   - Running tests in 'example/flutter_gallery' and 'packages/flutter'
+   - Launching flutter_gallery in release and debug mode
+   - Running license.sh and updating license files in
+     'flutter/ci/licenses_golden'
+   - Generating a commit with relevant Dart SDK commit logs (optional)
+                                                                         
+The following environment variables can be set instead of being passed as
+arguments:
+   - `FLUTTER_HOME`: the absolute path to the 'flutter' directory
+   - `ENGINE_HOME`: the absolute path to the 'engine/src' directory
+   - `DART_SDK_HOME`: the absolute path to the root of a Dart SDK project
+
+These paths are required for the tool to work. **NOTE:** ensure your repository is in a clean state, as `gclient sync` may delete files.
+
+To do a roll, run the following command (if the environment variables described above are not set, `--REPO-home` flags should be provided for each repository):
+
+```console
+python $ENGINE_HOME/tools/dart/dart_roll_helper.py --create-commit $TARGET_SDK_HASH
+```
+
+If the script completes without errors, move on to step 10 in the next second to complete the roll.
+
+Eventually this script will be used as part of an auto-roller for the Dart SDK into Flutter.
+
+## Manually rolling the version of Dart used by the engine 
 
 0.  If not already installed, setup flutter (e.g. in `~/flutter`) and Android Studio (e.g. in `~/android-studio`, see [here](https://flutter.io/setup/#android-setup), but clone master branch, not alpha as in the instructions).
 1.  Follow [CONTRIBUTING.md](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md) to get a flutter/engine checkout (e.g. in ~/engine, not under ~/flutter of step 0).  Make sure it's up to date (`git pull --rebase && gclient sync`) and builds cleanly by following the instructions [here](https://github.com/flutter/engine/blob/master/CONTRIBUTING.md#android-cross-compiling-from-mac-or-linux). If you run on glinux (rodete), you need to patch the scripts `install-build-deps-android.sh` and `install-build-deps.sh` (see [issue](https://github.com/flutter/flutter/issues/13460)). 
