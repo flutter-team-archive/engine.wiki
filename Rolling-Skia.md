@@ -1,1 +1,0 @@
-We use an auto-roller for Skia rolls. It's status can be viewed at https://skia-flutter-roll.skia.org/. In case of  build failures or other errors, ping the Flutter-Skia chat channel. In case you get no response, you can login with your @google.com account and pause the roller. Please specify a descriptive reason and file a bug to re-enable the rollers ASAP.
