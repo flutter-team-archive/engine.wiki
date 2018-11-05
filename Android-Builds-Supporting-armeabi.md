@@ -25,7 +25,7 @@ When you build the engine for Android, the `--android-cpu=arm` targets `armeabi-
 
 4. Edit `$ENGINE_HOME/src/third_party/skia/BUILD.gn`
 
-   ![Remove neon related code](https://user-images.githubusercontent.com/817851/46179988-72471200-c2f0-11e8-85eb-ff9eafeb7930.png).
+   ![Remove neon related code](https://user-images.githubusercontent.com/817851/46179988-72471200-c2f0-11e8-85eb-ff9eafeb7930.png)
 
    Visit [NEON support works with the armeabi-v7a and arm64-v8a](https://developer.android.com/ndk/guides/cpu-arm-neon) for more details.
 
@@ -35,6 +35,6 @@ When you build the engine for Android, the `--android-cpu=arm` targets `armeabi-
 
 6. Edit `$ENGINE_HOME/src/third_party/android_tools/ndk`
 
-   As in NDK (v17 and above), there is no armeabi library provided. So download NDK 16.1.4479499 and replace the one used by default for the Flutter engine. Please make sure the armeabi libraries exists as below:
+   As NDK (v17 and above) does not provide the armeabi library, download NDK 16.1.4479499 and replace the one used by default for the Flutter engine. Please make sure the armeabi libraries exists as below:
     
    ![armeabi libraries](https://user-images.githubusercontent.com/817851/45918410-25f76e80-beb9-11e8-8b9c-bd8730c94cb5.png)
